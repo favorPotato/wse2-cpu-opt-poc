@@ -1,0 +1,12 @@
+build/
+*.o
+*.obj
+*.dll
+*.lib
+*.exe
+*.pdb
+*.log
+tests/*_ubsan
+tests/*_tsan
+tests/*_bin
+.DS_Store

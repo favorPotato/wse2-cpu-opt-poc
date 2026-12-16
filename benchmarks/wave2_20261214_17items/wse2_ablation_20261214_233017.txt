@@ -1,0 +1,43 @@
+========================================================================================================================================
+  WSE2_OPT LIVE IN-BATTLE RANDOMIZED FISHER-YATES (BALANCED AB/BA) ABLATION BENCHMARK REPORT
+========================================================================================================================================
+Status          : COMPLETE (ALL 16/16 RANDOMIZED PASSES BENCHMARKED) (16/16 full passes | 18/18 active items measured | elapsed 175.6 s)
+Protocol        : 16 Fisher-Yates shuffled passes (balanced 8 AB + 8 BA/item) | 3 warmup + 7 measured frames/arm (20 frames/item/pass)
+Shuffle Seed    : 0x00000C00B3564BA3
+Frame Budget    : 360 frames/pass x 16 passes = 5760 total frames (320 total frames/item across 16 passes)
+Sign Convention : Delta = (Without Opt) - (With Opt)  ==>  +Delta = TIME SAVED (Speedup) | -Delta = REGRESSION
+Metrics         : dWall_ms = Real end-to-end QPC frame time (1000/Wall = FPS)
+                  dCPU_ms  = Active MainThread CPU QPC (FrameMove + WindowManager::render, immune to VSync & FPS cap)
+                  dMcyc    = Active MainThread hardware CPU cycles / 1e6 (QueryThreadCycleTime)
+----------------------------------------------------------------------------------------------------------------------------------------
+
+[OVERALL NET SPEEDUP: ALL_OPTIMIZATIONS_COMBINED vs 100% VANILLA WSE2]
+  Vanilla WSE2 Frame Time :  62.480 ms/frame  (  16.0 FPS) | MainThread Active CPU:  57.607 ms (200.34 Mcycles)
+  wse2_opt Baseline Time  :  28.116 ms/frame  (  35.6 FPS) | MainThread Active CPU:  25.614 ms ( 89.10 Mcycles)
+  NET WALL-CLOCK GAIN     : +34.016 ms/frame  (+54.44%,  +19.6 FPS) | Median +33.559 ms | 95% CI +/-3.852 ms | Win 16/16 rounds
+  NET MAINTHREAD CPU GAIN : +31.601 ms/frame  (+54.86%, 2.25x faster) | +109.66 Mcycles/frame | Win 16/16 rounds
+----------------------------------------------------------------------------------------------------------------------------------------
+
+RANKED PER-MODULE MARGINAL IMPACT (Sorted Highest +dWall_ms -> 0.00 ms -> Negative Regression):
+Rank | Module Name                  | Trim dWall | Med dWall |  dFPS  | Wall% | Win(W) | Trim dCPU  |  dMcyc | Win(C) |  IQR  | +/-95%CI | Verdict
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+ ALL | ALL_OPTIMIZATIONS_COMBINED   | +34.016 ms | +33.559 ms | +19.56 | +54.4%| 16/16  | +31.601 ms | +109.66 | 16/16  | 11.569 |  3.852   | STRONG WIN
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+   1 | ParallelSceneFrameMove       |  +5.052 ms | +5.317 ms |  +5.92 | +15.7%| 14/16  |  +4.803 ms | +16.91 | 15/16  | 2.309 |  1.958   | STRONG WIN
+   2 | TriggerCache                 |  +4.734 ms | +5.523 ms |  +6.10 | +15.4%| 13/16  |  +4.577 ms | +15.55 | 13/16  | 7.660 |  2.541   | STRONG WIN
+   3 | BarrierOnlyBVH               |  +4.048 ms | +4.474 ms |  +5.19 | +13.4%| 14/16  |  +3.910 ms | +13.83 | 14/16  | 3.360 |  1.560   | STRONG WIN
+   4 | FlatBytecodeVM               |  +3.692 ms | +3.122 ms |  +5.48 | +11.3%| 14/16  |  +3.477 ms | +11.85 | 14/16  | 4.572 |  2.921   | STRONG WIN
+   5 | DxThreadOptimize             |  +2.775 ms | +3.303 ms |  +3.38 |  +8.7%| 11/16  |  +1.148 ms |  +3.55 |  9/16  | 5.731 |  2.735   | WIN
+   6 | RenderPasses                 |  +1.708 ms | +1.064 ms |  +1.95 |  +5.7%| 10/16  |  +1.698 ms |  +5.07 | 11/16  | 4.340 |  1.943   | WIN
+   7 | ParallelRangedTarget         |  +1.624 ms | +0.734 ms |  +2.86 |  +6.2%| 12/16  |  +1.555 ms |  +5.47 | 13/16  | 3.101 |  1.876   | STRONG WIN
+   8 | AgentSimOptimize             |  +1.145 ms | +1.582 ms |  +1.62 |  +3.6%| 11/16  |  +1.198 ms |  +4.61 | 11/16  | 6.465 |  2.408   | WIN
+   9 | FastSceneGridQuery           |  +1.136 ms | +0.691 ms |  +1.35 |  +4.0%| 10/16  |  +1.055 ms |  +3.53 | 10/16  | 2.653 |  1.603   | WIN
+  10 | XInputThrottle               |  +1.126 ms | +1.731 ms |  +1.88 |  +4.3%| 11/16  |  +1.147 ms |  +4.34 | 11/16  | 2.358 |  1.223   | WIN
+  11 | FastCapsuleCollision         |  +1.111 ms | +0.530 ms |  +2.17 |  +4.4%|  9/16  |  +1.005 ms |  +3.40 |  9/16  | 4.096 |  2.458   | NEGLIGIBLE (~0)
+  12 | FastAimingPowf               |  +1.054 ms | +0.514 ms |  +1.45 |  +3.9%|  9/16  |  +1.043 ms |  +3.84 | 11/16  | 2.990 |  1.264   | NEGLIGIBLE (~0)
+  13 | ParallelAiPrepass            |  +0.681 ms | +0.490 ms |  +1.73 |  +2.7%| 10/16  |  +0.671 ms |  +2.53 | 11/16  | 2.529 |  1.736   | WIN
+  14 | DbvtOptimize                 |  -0.271 ms | -0.073 ms |  -0.80 |  -1.1%|  8/16  |  -0.134 ms |  -0.31 |  7/16  | 1.507 |  1.544   | NEGLIGIBLE (~0)
+  15 | VertexPipeline               |  -0.524 ms | +0.215 ms |  -0.82 |  -2.0%|  8/16  |  -0.579 ms |  -2.30 |  8/16  | 4.278 |  2.129   | NEGLIGIBLE (~0)
+  16 | AgentRelationCache           |  -1.202 ms | -1.395 ms |  -1.45 |  -4.6%|  4/16  |  -1.013 ms |  -3.47 |  5/16  | 2.330 |  1.138   | REGRESSION
+  17 | FastConvexTriangle           |  -1.412 ms | -0.658 ms |  -1.57 |  -5.1%|  6/16  |  -1.193 ms |  -4.21 |  7/16  | 4.737 |  2.259   | REGRESSION
+========================================================================================================================================

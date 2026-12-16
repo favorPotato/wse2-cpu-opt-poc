@@ -1,0 +1,58 @@
+========================================================================================================================================
+  WSE2_OPT LIVE IN-BATTLE RANDOMIZED FISHER-YATES (BALANCED AB/BA) ABLATION BENCHMARK REPORT
+========================================================================================================================================
+Status          : COMPLETE (ALL 16/16 RANDOMIZED PASSES BENCHMARKED) (16/16 full passes | 29/29 active items measured | elapsed 216.1 s)
+Protocol        : 16 Fisher-Yates shuffled passes (balanced 8 AB + 8 BA/item) | 3 warmup + 7 measured frames/arm (20 frames/item/pass)
+Shuffle Seed    : 0x00000328080C3432
+Frame Budget    : 580 frames/pass x 16 passes = 9280 total frames (320 total frames/item across 16 passes)
+Sign Convention : Delta = (Without Opt) - (With Opt)  ==>  +Delta = TIME SAVED (Speedup) | -Delta = REGRESSION
+Metrics         : dWall_ms = Real end-to-end QPC frame time (1000/Wall = FPS)
+                  dCPU_ms  = Active MainThread CPU QPC (FrameMove + WindowManager::render, immune to VSync & FPS cap)
+                  dMcyc    = Active MainThread hardware CPU cycles / 1e6 (QueryThreadCycleTime)
+----------------------------------------------------------------------------------------------------------------------------------------
+
+[OVERALL NET SPEEDUP: ALL_OPTIMIZATIONS_COMBINED vs 100% VANILLA WSE2]
+  Vanilla WSE2 Frame Time :  48.942 ms/frame  (  20.4 FPS) | MainThread Active CPU:  45.934 ms (163.48 Mcycles)
+  wse2_opt Baseline Time  :  21.907 ms/frame  (  45.6 FPS) | MainThread Active CPU:  20.027 ms ( 70.77 Mcycles)
+  NET WALL-CLOCK GAIN     : +26.311 ms/frame  (+53.76%,  +25.2 FPS) | Median +26.112 ms | 95% CI +/-2.836 ms | Win 16/16 rounds
+  NET MAINTHREAD CPU GAIN : +25.260 ms/frame  (+54.99%, 2.29x faster) | +90.35 Mcycles/frame | Win 16/16 rounds
+----------------------------------------------------------------------------------------------------------------------------------------
+
+RANKED PER-MODULE MARGINAL IMPACT (Sorted Highest +dWall_ms -> 0.00 ms -> Negative Regression):
+Rank | Module Name                  | Trim dWall | Med dWall |  dFPS  | Wall% | Win(W) | Trim dCPU  |  dMcyc | Win(C) |  IQR  | +/-95%CI | Verdict
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+ ALL | ALL_OPTIMIZATIONS_COMBINED   | +26.311 ms | +26.112 ms | +25.22 | +53.8%| 16/16  | +25.260 ms | +90.35 | 16/16  | 4.838 |  2.836   | STRONG WIN
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+   1 | BarrierOnlyBVH               |  +4.047 ms | +3.804 ms |  +6.94 | +15.5%| 15/16  |  +4.036 ms | +14.75 | 15/16  | 1.624 |  0.907   | STRONG WIN
+   2 | TriggerCache                 |  +2.682 ms | +2.474 ms |  +4.80 | +10.9%| 13/16  |  +2.685 ms |  +9.72 | 16/16  | 2.414 |  0.932   | STRONG WIN
+   3 | DxThreadOptimize             |  +1.722 ms | +1.405 ms |  +4.25 |  +8.2%| 15/16  |  +0.925 ms |  +3.33 | 14/16  | 2.029 |  0.611   | STRONG WIN
+   4 | FlatBytecodeVM               |  +1.609 ms | +1.420 ms |  +3.26 |  +6.7%| 14/16  |  +1.633 ms |  +5.32 | 14/16  | 2.405 |  0.853   | STRONG WIN
+   5 | ParallelRangedTarget         |  +1.063 ms | +0.887 ms |  +1.21 |  +4.8%| 14/16  |  +1.055 ms |  +3.73 | 14/16  | 1.076 |  1.137   | STRONG WIN
+   6 | AgentSimOptimize             |  +1.056 ms | +1.324 ms |  +2.28 |  +4.6%| 13/16  |  +0.970 ms |  +3.26 | 13/16  | 1.420 |  0.641   | STRONG WIN
+   7 | XInputThrottle               |  +0.604 ms | +0.803 ms |  +1.20 |  +2.6%| 11/16  |  +0.577 ms |  +2.15 | 11/16  | 1.942 |  0.579   | WIN
+   8 | ParallelSceneFrameMove       |  +0.601 ms | +0.773 ms |  +1.75 |  +2.8%| 10/16  |  +0.543 ms |  +1.81 | 10/16  | 2.128 |  0.969   | WIN
+   9 | DbvtOptimize                 |  +0.595 ms | +0.802 ms |  +0.95 |  +2.4%| 10/16  |  +0.531 ms |  +2.15 | 10/16  | 2.754 |  0.885   | WIN
+  10 | ParallelSkeletonPrep         |  +0.583 ms | +0.882 ms |  +0.72 |  +2.8%| 12/16  |  +0.359 ms |  +1.28 | 11/16  | 1.468 |  0.789   | STRONG WIN
+  11 | RenderPasses                 |  +0.580 ms | +0.066 ms |  +2.63 |  +2.5%|  9/16  |  +0.444 ms |  +1.70 |  7/16  | 3.475 |  1.959   | NEGLIGIBLE (~0)
+  12 | FastConvexTriangle           |  +0.411 ms | +0.608 ms |  +0.84 |  +1.9%| 11/16  |  +0.420 ms |  +1.46 | 11/16  | 1.364 |  0.757   | WIN
+  13 | ParallelAiPrepass            |  +0.352 ms | +0.394 ms |  +1.28 |  +1.6%| 10/16  |  +0.414 ms |  +1.84 | 10/16  | 1.750 |  1.017   | WIN
+  14 | FastScriptVM                 |  +0.256 ms | -0.190 ms |  +1.64 |  +1.2%|  8/16  |  +0.294 ms |  +1.07 |  7/16  | 1.739 |  1.108   | NEGLIGIBLE (~0)
+  15 | VertexPipeline               |  +0.214 ms | -0.027 ms |  +1.02 |  +1.0%|  8/16  |  +0.256 ms |  +1.02 |  8/16  | 1.235 |  0.868   | NEGLIGIBLE (~0)
+  16 | SkeletonPoseOptimize         |  +0.211 ms | +0.119 ms |  +0.53 |  +0.9%|  8/16  |  +0.143 ms |  +0.39 |  9/16  | 1.788 |  0.968   | NEGLIGIBLE (~0)
+  17 | CrowdRenderOptimize          |  +0.174 ms | +0.092 ms |  +0.74 |  +0.8%|  9/16  |  +0.143 ms |  +0.49 |  8/16  | 2.649 |  1.094   | NEGLIGIBLE (~0)
+  18 | AsyncTaskPoolBatch           |  +0.163 ms | +0.256 ms |  +1.00 |  +0.8%| 10/16  |  +0.068 ms |  +0.12 |  8/16  | 1.126 |  0.903   | WIN
+  19 | AsyncSkeletonSkinning        |  +0.130 ms | +0.174 ms |  +0.22 |  +0.6%|  9/16  |  +0.035 ms |  +0.14 |  9/16  | 1.650 |  0.624   | NEGLIGIBLE (~0)
+  20 | FastAimingPowf               |  +0.013 ms | -0.076 ms |  +1.01 |  +0.1%|  8/16  |  -0.035 ms |  -0.15 |  8/16  | 1.909 |  1.574   | NEGLIGIBLE (~0)
+  21 | FastQuadCapsule              |  +0.007 ms | +0.200 ms |  -0.28 |  +0.0%|  8/16  |  +0.077 ms |  +0.19 |  8/16  | 2.442 |  0.882   | NEGLIGIBLE (~0)
+  22 | CachedContactTest            |  -0.041 ms | -0.249 ms |  +0.30 |  -0.2%|  6/16  |  +0.006 ms |  +0.04 |  6/16  | 2.429 |  1.192   | NEGLIGIBLE (~0)
+  23 | FastCapsuleCollision         |  -0.257 ms | -0.283 ms |  -0.47 |  -1.2%|  6/16  |  -0.100 ms |  -0.27 |  7/16  | 1.186 |  0.492   | REGRESSION
+  24 | DeepEngineOptimize           |  -0.298 ms | -0.064 ms |  -0.99 |  -1.4%|  8/16  |  -0.226 ms |  -0.52 |  7/16  | 1.655 |  1.040   | NEGLIGIBLE (~0)
+  25 | FastGroundData               |  -0.389 ms | -0.470 ms |  +0.01 |  -1.8%|  4/16  |  -0.272 ms |  -0.79 |  5/16  | 1.134 |  1.054   | REGRESSION
+  26 | FastSceneGridQuery           |  -0.485 ms | -0.681 ms |  -3.08 |  -2.4%|  6/16  |  -0.380 ms |  -1.33 |  6/16  | 2.206 |  2.268   | REGRESSION
+  27 | AgentRelationCache           |  -0.774 ms | -0.861 ms |  -2.52 |  -3.8%|  6/16  |  -0.750 ms |  -2.83 |  4/16  | 2.247 |  1.213   | REGRESSION
+  28 | FastLineOfSight              |  -0.812 ms | -1.032 ms |  -2.05 |  -4.0%|  4/16  |  -0.816 ms |  -2.99 |  4/16  | 1.396 |  1.241   | REGRESSION
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+  -- | VmAgentBitset_W6 [OffByDef]  |        n/a |       n/a |    n/a |   n/a |   n/a  |        n/a |    n/a |   n/a  |   n/a |    n/a   | SKIPPED_PROVEN_REGRESSION
+========================================================================================================================================
+Note: 'VmAgentBitset_W6 [OffByDef]' is permanently OFF (0) in normal gameplay and skipped from the active sweep
+      (SKIPPED_PROVEN_REGRESSION: previously measured 0/12 rounds, -15.39 ms/frame O(N^2) bitset rebuild regression).
