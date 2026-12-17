@@ -26,7 +26,7 @@ namespace {
 //      addOverlappingPair @ RVA 0x46ac30 is literally `xor eax, eax; ret`) at
 //      [sap + 0xa8] and m_raycastAccelerator (btDbvtBroadphase, vtable RVA
 //      0x521640) at [sap + 0xa0] backed by m_nullPairCache.
-//   3. Why vanilla wastes 1.6%+ of main thread in btDbvt::insert:
+//   3. Why vanilla still spends time in btAxisSweep3Internal::setAabb / btDbvt::insert:
 //      a) mbAgent::updateMovement (RVA 0x052af9) calls updateSingleAabb on all
 //         1,000+ agents every frame, AND btCollisionWorld::updateAabbs (RVA
 //         0x4481e0) calls updateSingleAabb on all 1,000+ agent ghosts AGAIN on
@@ -37,9 +37,9 @@ namespace {
 //         and gDbvtMargin (RVA 0x6115c0) = 0.05f (5 cm). Walking infantry
 //         (~6 cm/frame) and horses (~17 cm/frame) bust the 5 cm fat AABB on
 //         nearly every frame, triggering O(log N) btDbvt::remove + btDbvt::insert.
-//      c) btDbvtBroadphase::ctor sets m_deferedcollide (+0xdd) = 0, causing
-//         createProxy and setAabb to run full-tree collideTV / collideTTpersistentStack
-//         traversals only to invoke btNullPairCache::addOverlappingPair (no-op).
+//      (Note: btAxisSweep3Internal already sets m_deferedcollide (+0xdd) = 1 on
+//       m_raycastAccelerator at construction, so vanilla does NOT run collide
+//       traversals against btNullPairCache; we preserve m_deferedcollide untouched.)
 //
 // Lossless Guarantees (ZERO missed or altered collision pairs / sweeps / rays):
 //   - Bit-exact unchanged AABBs (IEEE-754 bit-equal + non-NaN + contained in
@@ -48,16 +48,15 @@ namespace {
 //   - Changed AABBs ALWAYS run original btAxisSweep3Internal::updateHandle for
 //     100% bit-identical SAP edge sorting and overlapping pair add/remove.
 //   - On btNullPairCache-backed btDbvtBroadphase (verified by runtime vtable +
-//     no-op machine code check), leaf containment short-circuits in 4 SSE ops,
-//     dead collideTV/collideTT traversals against btNullPairCache are skipped,
-//     and out-of-bounds moving leaves re-insert with a conservative outward
-//     fat volume (0.25m base + clamped 4x step velocity prediction) that
-//     strictly contains [aabbMin, aabbMax] for exact narrowphase convexSweepTest
-//     and rayTest queries while keeping static barrier leaves 0-margin tight.
+//     no-op machine code check + m_deferedcollide != 0), leaf containment
+//     short-circuits in 4 SSE ops, and out-of-bounds moving leaves re-insert
+//     with a conservative outward fat volume (0.25m base + clamped 4x step
+//     velocity prediction) that strictly contains [aabbMin, aabbMax] for exact
+//     narrowphase convexSweepTest and rayTest queries while keeping static
+//     barrier leaves 0-margin tight.
 
 constexpr uintptr_t kRvaAxisSweepSetAabb        = 0x46b070;
 constexpr uintptr_t kRvaDbvtBroadphaseSetAabb   = 0x486970;
-constexpr uintptr_t kRvaDbvtBroadphaseCreatePrx = 0x486270;
 constexpr uintptr_t kRvaBtDbvtUpdateVol         = 0x471f70;
 constexpr uintptr_t kRvaBtNullPairAddPair       = 0x46ac30;
 
@@ -85,16 +84,6 @@ using BroadphaseSetAabbFn = void(__fastcall*)(
     const RglVector4* aabbMax,
     void*             dispatcher);
 
-using DbvtCreateProxyFn = uint8_t*(__fastcall*)(
-    uint8_t*          self,
-    const RglVector4* aabbMin,
-    const RglVector4* aabbMax,
-    int32_t           shapeType,
-    void*             userPtr,
-    int32_t           collisionFilterGroup,
-    int32_t           collisionFilterMask,
-    void*             dispatcher);
-
 using BtDbvtUpdateVolFn = void(__fastcall*)(
     uint8_t*            dbvt,
     uint8_t*            leaf,
@@ -102,20 +91,17 @@ using BtDbvtUpdateVolFn = void(__fastcall*)(
 
 BroadphaseSetAabbFn g_origAxisSweepSetAabb = nullptr;
 BroadphaseSetAabbFn g_origDbvtSetAabb      = nullptr;
-DbvtCreateProxyFn   g_origDbvtCreateProxy  = nullptr;
 BtDbvtUpdateVolFn   g_btDbvtUpdateVol      = nullptr;
 
 bool g_dbvtHookInstalled = false;
 
 // Main-thread telemetry counters
-uint64_t g_sapSetAabbCalls            = 0;
-uint64_t g_sapUnchangedSkips          = 0;
-uint64_t g_dbvtSetAabbCalls           = 0;
-uint64_t g_dbvtContainedSkips         = 0;
-uint64_t g_dbvtFatReinserts           = 0;
-uint64_t g_dbvtNullCollideSkips       = 0;
-uint64_t g_dbvtFallbackCalls          = 0;
-uint64_t g_createProxyNullCollideSkip = 0;
+uint64_t g_sapSetAabbCalls      = 0;
+uint64_t g_sapUnchangedSkips    = 0;
+uint64_t g_dbvtSetAabbCalls     = 0;
+uint64_t g_dbvtContainedSkips   = 0;
+uint64_t g_dbvtFatReinserts     = 0;
+uint64_t g_dbvtFallbackCalls    = 0;
 
 inline bool IsNullPairCacheAccelerator(const uint8_t* dbvtBp) {
     const uint8_t* pairCache = *reinterpret_cast<const uint8_t* const*>(dbvtBp + 0xa0);
@@ -182,23 +168,16 @@ void __fastcall HookDbvtBroadphaseSetAabb(uint8_t*          dbvtBp,
                                           const RglVector4* aabbMax,
                                           void*             dispatcher) {
     if (!IsOptActive(AblationId::DbvtOptimize)) {
-        if (dbvtBp && IsNullPairCacheAccelerator(dbvtBp) && dbvtBp[0xdd] != 0) {
-            dbvtBp[0xdd] = 0; // Restore vanilla m_deferedcollide = 0
-        }
         g_origDbvtSetAabb(dbvtBp, dbvtProxy, aabbMin, aabbMax, dispatcher);
         return;
     }
     ++g_dbvtSetAabbCalls;
 
-    if (!dbvtBp || !dbvtProxy || !aabbMin || !aabbMax || !IsNullPairCacheAccelerator(dbvtBp)) {
+    if (!dbvtBp || !dbvtProxy || !aabbMin || !aabbMax ||
+        !IsNullPairCacheAccelerator(dbvtBp) || dbvtBp[0xdd] == 0) {
         ++g_dbvtFallbackCalls;
         g_origDbvtSetAabb(dbvtBp, dbvtProxy, aabbMin, aabbMax, dispatcher);
         return;
-    }
-
-    // Permanently suppress dead collideTTpersistentStack traversals into btNullPairCache
-    if (dbvtBp[0xdd] == 0) {
-        dbvtBp[0xdd] = 1;
     }
 
     const int32_t stage        = *reinterpret_cast<const int32_t*>(dbvtProxy + 0x58);
@@ -284,32 +263,6 @@ void __fastcall HookDbvtBroadphaseSetAabb(uint8_t*          dbvtBp,
     _mm_storeu_ps(reinterpret_cast<float*>(dbvtProxy + 0x30), vMax);
 
     ++g_dbvtFatReinserts;
-    ++g_dbvtNullCollideSkips;
-}
-
-uint8_t* __fastcall HookDbvtBroadphaseCreateProxy(uint8_t*          dbvtBp,
-                                                  const RglVector4* aabbMin,
-                                                  const RglVector4* aabbMax,
-                                                  int32_t           shapeType,
-                                                  void*             userPtr,
-                                                  int32_t           collisionFilterGroup,
-                                                  int32_t           collisionFilterMask,
-                                                  void*             dispatcher) {
-    if (!IsOptActive(AblationId::DbvtOptimize)) {
-        if (dbvtBp && IsNullPairCacheAccelerator(dbvtBp) && dbvtBp[0xdd] != 0) {
-            dbvtBp[0xdd] = 0;
-        }
-        return g_origDbvtCreateProxy(dbvtBp, aabbMin, aabbMax, shapeType,
-                                     userPtr, collisionFilterGroup, collisionFilterMask, dispatcher);
-    }
-    if (dbvtBp && IsNullPairCacheAccelerator(dbvtBp)) {
-        if (dbvtBp[0xdd] == 0) {
-            dbvtBp[0xdd] = 1;
-        }
-        ++g_createProxyNullCollideSkip;
-    }
-    return g_origDbvtCreateProxy(dbvtBp, aabbMin, aabbMax, shapeType,
-                                 userPtr, collisionFilterGroup, collisionFilterMask, dispatcher);
 }
 
 } // namespace
@@ -332,11 +285,6 @@ bool InstallDbvtOptimizeHook() {
         0xec, 0x90, 0x00, 0x00, 0x00, 0x41, 0x0f, 0x28,
         0x10
     };
-    static const uint8_t kPrologDbvtCreateProxy[17] = {
-        0x48, 0x89, 0x5c, 0x24, 0x08, 0x48, 0x89, 0x6c,
-        0x24, 0x10, 0x48, 0x89, 0x7c, 0x24, 0x18, 0x41,
-        0x56
-    };
     static const uint8_t kPrologBtDbvtUpdateVol[15] = {
         0x48, 0x89, 0x5c, 0x24, 0x08, 0x48, 0x89, 0x74,
         0x24, 0x10, 0x57, 0x48, 0x83, 0xec, 0x20
@@ -350,8 +298,6 @@ bool InstallDbvtOptimizeHook() {
                     kPrologAxisSweepSetAabb, sizeof(kPrologAxisSweepSetAabb)) != 0 ||
         std::memcmp(GamePtr<const void*>(kRvaDbvtBroadphaseSetAabb),
                     kPrologDbvtSetAabb, sizeof(kPrologDbvtSetAabb)) != 0 ||
-        std::memcmp(GamePtr<const void*>(kRvaDbvtBroadphaseCreatePrx),
-                    kPrologDbvtCreateProxy, sizeof(kPrologDbvtCreateProxy)) != 0 ||
         std::memcmp(GamePtr<const void*>(kRvaBtDbvtUpdateVol),
                     kPrologBtDbvtUpdateVol, sizeof(kPrologBtDbvtUpdateVol)) != 0) {
         LogWarn("BtDbvtRedundantUpdateFilter: prologue pre-check failed; skipping hooks");
@@ -361,7 +307,6 @@ bool InstallDbvtOptimizeHook() {
     // Runtime proof that vtable RVAs match and btNullPairCache::addOverlappingPair is a pure no-op
     if (*GamePtr<const uintptr_t*>(kVtblRvaBtAxisSweep3 + 0x18) != (g_gameBase + kRvaAxisSweepSetAabb) ||
         *GamePtr<const uintptr_t*>(kVtblRvaBtDbvtBroadphase + 0x18) != (g_gameBase + kRvaDbvtBroadphaseSetAabb) ||
-        *GamePtr<const uintptr_t*>(kVtblRvaBtDbvtBroadphase + 0x08) != (g_gameBase + kRvaDbvtBroadphaseCreatePrx) ||
         *GamePtr<const uintptr_t*>(kVtblRvaBtNullPairCache + 0x08) != (g_gameBase + kRvaBtNullPairAddPair) ||
         std::memcmp(GamePtr<const void*>(kRvaBtNullPairAddPair),
                     kExpectedNullAddPair, sizeof(kExpectedNullAddPair)) != 0) {
@@ -372,11 +317,6 @@ bool InstallDbvtOptimizeHook() {
     g_btDbvtUpdateVol = GamePtr<BtDbvtUpdateVolFn>(kRvaBtDbvtUpdateVol);
 
     bool ok = true;
-    ok &= InstallHookT("btDbvtBroadphase::createProxy",
-                       kRvaDbvtBroadphaseCreatePrx,
-                       kPrologDbvtCreateProxy, sizeof(kPrologDbvtCreateProxy),
-                       &HookDbvtBroadphaseCreateProxy,
-                       &g_origDbvtCreateProxy);
     ok &= InstallHookT("btDbvtBroadphase::setAabb",
                        kRvaDbvtBroadphaseSetAabb,
                        kPrologDbvtSetAabb, sizeof(kPrologDbvtSetAabb),
@@ -393,14 +333,14 @@ bool InstallDbvtOptimizeHook() {
 }
 
 void LogDbvtOptimizeStats() {
-    if (g_sapSetAabbCalls > 0 || g_dbvtSetAabbCalls > 0 || g_createProxyNullCollideSkip > 0) {
+    if (g_sapSetAabbCalls > 0 || g_dbvtSetAabbCalls > 0) {
         const double sapSkipPct = (g_sapSetAabbCalls > 0)
             ? (100.0 * static_cast<double>(g_sapUnchangedSkips) / static_cast<double>(g_sapSetAabbCalls))
             : 0.0;
         const double dbvtContainPct = (g_dbvtSetAabbCalls > 0)
             ? (100.0 * static_cast<double>(g_dbvtContainedSkips) / static_cast<double>(g_dbvtSetAabbCalls))
             : 0.0;
-        LogInfo("BtDbvtRedundantUpdateFilter stats: sapSetAabb=%llu unchangedSkip=%llu (%.1f%%) dbvtSetAabb=%llu containedSkip=%llu (%.1f%%) fatReinsert=%llu nullCollideSkip=%llu createProxyNullSkip=%llu fallback=%llu",
+        LogInfo("BtDbvtRedundantUpdateFilter stats: sapSetAabb=%llu unchangedSkip=%llu (%.1f%%) dbvtSetAabb=%llu containedSkip=%llu (%.1f%%) fatReinsert=%llu fallback=%llu",
                 static_cast<unsigned long long>(g_sapSetAabbCalls),
                 static_cast<unsigned long long>(g_sapUnchangedSkips),
                 sapSkipPct,
@@ -408,8 +348,6 @@ void LogDbvtOptimizeStats() {
                 static_cast<unsigned long long>(g_dbvtContainedSkips),
                 dbvtContainPct,
                 static_cast<unsigned long long>(g_dbvtFatReinserts),
-                static_cast<unsigned long long>(g_dbvtNullCollideSkips),
-                static_cast<unsigned long long>(g_createProxyNullCollideSkip),
                 static_cast<unsigned long long>(g_dbvtFallbackCalls));
     }
 }

@@ -6,6 +6,7 @@ build/
 *.exe
 *.pdb
 *.log
+!benchmarks/**/*.log
 tests/*_ubsan
 tests/*_tsan
 tests/*_bin

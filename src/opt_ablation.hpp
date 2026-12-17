@@ -7,14 +7,12 @@
 
 namespace wse2opt {
 
-// Every runtime-ablatable optimization module in wse2_opt for WSE2 v1.1.5.8 (10 active modules).
+// Every runtime-ablatable optimization module in wse2_opt for WSE2 v1.1.5.8 (8 active modules).
 // Note: AgentSimOptimize stays at fixed index 24 to preserve the untouched inline-asm ABI
 // in opt_agent_sim.cpp (cmpb $0, g_ablationActive+24(%rip)).
 enum class AblationId : uint8_t {
     FlatBytecodeVM = 0,
     TriggerCache,
-    ParallelAiPrepass,
-    ParallelRangedTarget,
     DbvtOptimize,
     ParallelSceneFrameMove,
     DxThreadOptimize,
@@ -26,12 +24,10 @@ enum class AblationId : uint8_t {
 
 constexpr size_t kAblationIdCount = static_cast<size_t>(AblationId::Count);
 
-constexpr size_t kRetainedAblationCount = 10;
+constexpr size_t kRetainedAblationCount = 8;
 constexpr AblationId kRetainedAblationIds[kRetainedAblationCount] = {
     AblationId::FlatBytecodeVM,
     AblationId::TriggerCache,
-    AblationId::ParallelAiPrepass,
-    AblationId::ParallelRangedTarget,
     AblationId::DbvtOptimize,
     AblationId::ParallelSceneFrameMove,
     AblationId::DxThreadOptimize,
@@ -154,7 +150,7 @@ struct SlotDescriptor {
     bool        skippedProvenRegression = false;
 };
 
-// Builds the standard 11-entry slot table (Slot 0: ALL_OPTIMIZATIONS_COMBINED + 10 AblationId entries).
+// Builds the standard 9-entry slot table (Slot 0: ALL_OPTIMIZATIONS_COMBINED + 8 AblationId entries).
 int32_t BuildStandardSlotDescriptors(const bool installed[kAblationIdCount],
                                      SlotDescriptor outSlots[kMaxAblationSlots]) noexcept;
 

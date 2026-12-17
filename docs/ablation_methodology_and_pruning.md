@@ -1,8 +1,8 @@
-# Live In-Battle Ablation Methodology & Pruning Record (Waves 1–3)
+# Live In-Battle Ablation Methodology & Pruning Record (Waves 1–4)
 
 ## 1. Testbed & Methodology
 
-All raw reports in `benchmarks/` were captured on **WSE2 x64 v1.1.5.6** in large-scale real-time field battles (**2,000 battle size cap / ~1,200+ active troops on field**, Ryzen 5 3600 + RTX 2070 + 32 GB DDR4).
+Raw reports in `benchmarks/wave1..wave3/` were captured on **WSE2 x64 v1.1.5.6** in large-scale real-time field battles (**2,000 battle size cap / ~1,200+ active troops on field**, Ryzen 5 3600 + RTX 2070 + 32 GB DDR4). Live **WSE2 x64 v1.1.5.8** validation runs (Native + PoP TaCheng F10 ablations and zero-DLL vs with-DLL `RENDER STATS` comparisons) are archived in [`benchmarks/wave4_20261217_v1158/`](../benchmarks/wave4_20261217_v1158/).
 
 Because live battle load drifts continuously as formations clash and troops die, comparing separate battles or back-to-back static runs is unreliable. Instead, we built an in-battle runtime ablation profiler (`src/opt_ablation.cpp`, triggered via `F10`):
 
@@ -76,14 +76,27 @@ After pruning all 17 items above, 12 modules remained consistently positive in W
 |---|---:|---:|---|
 | `BarrierOnlyBVH` | `+4.60 ms` | 44/48 | **DROPPED** — superseded natively by K700's cached-pair `rglCharacterController` rewrite |
 | `ParallelSceneFrameMove` | `+4.20 ms` | 43/48 | **KEPT** — rebased to v1.1.5.8 |
-| `TriggerCache` | `+3.74 ms` | 45/48 | **KEPT** — K700 removed `floorf()`, still O(N) 256B-stride scan; marginal gain on 1.1.5.8 will be smaller |
+| `TriggerCache` | `+3.74 ms` | 45/48 | **KEPT (POC ref)** — v1.1.5.8 shrank `hasTrigger` to 82 B so MSVC inlined 4/5 call sites (`hits=0` on DLL hook); source-level bitmask would still optimize all 5 sites |
 | `DxThreadOptimize` | `+2.45 ms` | 39/48 | **KEPT (SIMPLIFIED)** — dropped deferred-sort lock split (native in 1.1.5.8); kept O(N) radix sort, parallel `setMesh`, SSE2 `getMeshWorldMatrix` |
-| `FlatBytecodeVM` | `+2.44 ms` | 40/48 | **KEPT** — rebased to v1.1.5.8 |
-| `ParallelAiPrepass` | `+1.69 ms` | 32/48 | **KEPT** — rebased to v1.1.5.8 (spikes up to `+4.5 ms` during dense melee) |
-| `ParallelRangedTarget` | `+1.44 ms` | 31/48 | **KEPT** — K700 hoisted `powf`/inlined `mbComputeAimingDir`, still single-threaded + serial `canSeeAgent` raycasts + 38.4 KB stride |
+| `FlatBytecodeVM` | `+2.44 ms` | 40/48 | **KEPT** — rebased to v1.1.5.8 (`+5.48 ms` in Wave 4 PoP) |
+| `ParallelAiPrepass` | `+1.69 ms` | 32/48 | **REMOVED (Wave 4)** — regressed `-2.74 ms` (0/3 positive) in v1.1.5.8 PoP |
+| `ParallelRangedTarget` | `+1.44 ms` | 31/48 | **REMOVED (Wave 4)** — coupled to `ParallelAiPrepass`'s `mbAgent::frameMove` worker pass; `-0.58 ms` in Native, `+0.90 ms` in PoP |
 | `XInputThrottle` | `+1.42 ms` | 40/48 | **DROPPED** — superseded natively by K700's single-site 1000 ms cooldown |
-| `AgentSimOptimize` | `+1.29 ms` | 32/48 | **KEPT** — rebased to v1.1.5.8 |
-| `FastCapsuleCollision` | `+0.64 ms` | 30/48 | **KEPT** — rebased to v1.1.5.8 |
-| `DbvtOptimize` | `+0.61 ms` | 29/48 | **KEPT** — rebased to v1.1.5.8 (`btNullPairCache` dead traversal still present) |
-| `RenderPasses` | `+0.54 ms` | 31/48 | **KEPT (PARTIAL)** — dropped `HookSkeletonRender` (native in 1.1.5.8); kept dead `computePlanes` fix in `renderPreciseShadow`, lazy `rglBone::render`, SSE2 `transformToParent` & `D3DXMatrixMultiply` |
+| `AgentSimOptimize` | `+1.29 ms` | 32/48 | **KEPT** — rebased to v1.1.5.8 (`+1.38 ms` Native / `+2.93 ms` PoP) |
+| `FastCapsuleCollision` | `+0.64 ms` | 30/48 | **KEPT** — rebased to v1.1.5.8 (`+1.19 ms` Native) |
+| `DbvtOptimize` | `+0.61 ms` | 29/48 | **KEPT (FIXED)** — removed erroneous `m_deferedcollide (+0xdd)` writes (`btAxisSweep3Internal` already sets `+0xdd = 1`); `+1.89 ms` in Wave 4 PoP |
+| `RenderPasses` | `+0.54 ms` | 31/48 | **KEPT (PARTIAL)** — dropped `HookSkeletonRender` (native in 1.1.5.8); `rglBone::render` already early-outs (`emptyBonesSkipped=0`); kept `renderPreciseShadow` cleanup + SSE2 `transformToParent` & `D3DXMatrixMultiply` |
 | *(UX)* `BorderlessWindow` | — | — | **DROPPED** — superseded natively by K700's Borderless Fullscreen + FlipEx |
+
+---
+
+## 5. Wave 4 Live Validation on WSE2 v1.1.5.8 & Post-Audit Corrections
+
+See [`benchmarks/wave4_20261217_v1158/SUMMARY.md`](../benchmarks/wave4_20261217_v1158/SUMMARY.md) for the complete Wave 4 dataset (6 Native F10 runs, 3 PoP TaCheng F10 runs, and Zero-DLL vs With-DLL `RENDER STATS` captures). Key outcomes:
+
+1. **Pruned After Wave 4 (`ParallelAiPrepass` & coupled `ParallelRangedTarget`):** `ParallelAiPrepass` measured **`-2.74 ms` (0/3 positive)** in v1.1.5.8 PoP (`canSee` cache hit rate `0.9%`). Because `ParallelRangedTarget` depended directly on `ParallelAiPrepass`'s `mbAgent::frameMove` prepass (and measured `-0.58 ms` in all-cavalry Native), both were deleted (`src/opt_parallel_ai.{hpp,cpp}` removed), leaving **8 active modules**.
+2. **Why `ParallelSceneFrameMove` jumped between Wave 1 and Waves 2–3:** In Wave 1 (29 items), `AsyncTaskPoolBatch`, `ParallelSkeletonPrep`, `AsyncSkeletonSkinning`, and `SkeletonPoseOptimize` overlapped with `ParallelSceneFrameMove`, so toggling `ParallelSceneFrameMove` OFF alone still fell back to a multi-threaded `rglAsyncTaskPool` + `ParallelSkeletonPrep` path. Once those overlapping modules were cut before Wave 2, `ParallelSceneFrameMove` measured its true standalone `+4.0–5.9 ms` gain consistently across Wave 2, Wave 3, and Wave 4 (`+4.02 ms` 6/6 CI>0 Native; `+4.73 ms` 3/3 PoP).
+3. **Corrections Verified Against Live v1.1.5.8:**
+   - `DbvtOptimize`: `btAxisSweep3Internal` already sets `m_deferedcollide (+0xdd) = 1`; removed erroneous `+0xdd = 0` OFF-arm write & `createProxy` hook.
+   - `RenderPasses`: `rglBone::render` receives zero empty bones in v1.1.5.8 (`emptyBonesSkipped=0` in both Native & PoP logs).
+   - `TriggerCache`: removing `floorf()` shrank `mbTriggerManager::hasTrigger` (`0x24cfd0`) to 82 B so MSVC inlined 4 of 5 call sites (`hits=0` on DLL hook); a source-level bitmask would still optimize all 5 sites.

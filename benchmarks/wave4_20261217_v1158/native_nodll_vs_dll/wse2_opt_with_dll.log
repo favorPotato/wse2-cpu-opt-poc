@@ -1,0 +1,25 @@
+[21:59:12.992] [INFO] wse2_opt (WSE2 v1.1.5.8) initialized (gameBase=0x7ff6eb8c0000, TimeDateStamp=0x6b1a8927)
+[21:59:12.992] [INFO] CPU topology: physical=6 logical=12 hybrid=no P-cores=6(12 logical) E-cores=0(0 logical) SMT=yes recWorkers=5 (ini WorkerThreads=0)
+[21:59:12.993] [INFO] WorkerPool initialized: 5 background workers (+ main thread = 6 total, pCoreAffinity=0x0)
+[21:59:12.993] [INFO] [OK]   AgentStateTracker enabled
+[21:59:12.994] [INFO] [OK]   FlatBytecodeVM enabled (32B pre-decoded inst cache)
+[21:59:12.994] [INFO] [OK]   FlatBytecodeVM enabled
+[21:59:12.994] [INFO] [OK]   TriggerCache enabled
+[21:59:12.994] [INFO] [RenderPasses] Patched IAT d3dx9_43!D3DXMatrixMultiply @ 0x00007FF6EBDD6BF0 (orig=0x00007FF92296FB50 -> detour=0x00007FF926E55680)
+[21:59:12.994] [INFO] [RenderPasses] Installed 4/4 lossless rendering pass & matrix optimizations.
+[21:59:12.994] [INFO] [OK]   RenderPasses enabled
+[21:59:12.994] [INFO] [OK]   DbvtOptimize enabled
+[21:59:12.994] [INFO] [OK]   FastCapsuleCollision enabled
+[21:59:12.994] [INFO] [OK]   ParallelAiPrepass enabled
+[21:59:12.994] [INFO] [OK]   AgentSimOptimize enabled
+[21:59:12.994] [INFO] [OK]   ParallelSceneFrameMove enabled
+[21:59:12.994] [INFO] [OK]   DxThreadOptimize enabled
+[21:59:12.994] [INFO] [SKIP] AblationProfiler (EnableBenchmark=0 in wse2_opt.ini)
+[22:06:52.055] [INFO] DxThreadPrep stats: frames=19652 parallelSetMeshBatches=14208 meshesSet=41609050 radixSorts=61589 sortedMeshes=41133657 fastWorldMat=37858342 fallbackWorldMat=13278
+[22:06:52.055] [INFO] BtDbvtRedundantUpdateFilter stats: sapSetAabb=13301960 unchangedSkip=1343374 (10.1%) dbvtSetAabb=11958586 containedSkip=11307686 (94.6%) fatReinsert=650900 fallback=0
+[22:06:52.055] [INFO] ParallelAiPrepass stats: tracked=49770/50973 (97.6%, fastMiss=1203), canSee=0/0 (0.0%), rangedTarget=0/0 (0.0%, arcOut=0, fastMiss=0), findRanged=0 (fastFallback=0, cacheRebuilds=9386)
+[22:06:52.055] [INFO] AgentSim stats: statuses=12391/13288 (93.2% skip), walkFx=17520228/18287023 (95.8% fast), crowdLoop=163300 (fallback=0), findFilteredFast=132153, simCacheRebuilds=10096
+[22:06:52.055] [INFO] SceneFrameMove stats: parallelFrames=13427 (serialFallback=6), entities=24366402, inlineSkels=18301519, parallelPs=73221586, mainEmits=347719, deferredPos=4, deferredDeform=0, gridUpdates=18341029
+[22:06:52.055] [INFO] [RenderPasses] Stats: emptyBonesSkipped=0 | nonEmptyBones=19419182 | lazyBoneTransformsSaved=8408 | preciseShadowFast=51223 (cold=1062, computePlanesSaved=102446, riderSingleLookups=33953)
+[22:06:52.055] [INFO] TriggerCache stats: hits=0 misses=0 fallbacks=0 invalidations=0
+[22:06:52.055] [INFO] FastCapsuleCollision stats: capCap=106466937 (rej=60597367, 56.9%) capSphere=27537 (rej=27356, 99.3%)

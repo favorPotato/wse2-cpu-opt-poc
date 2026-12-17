@@ -1,0 +1,513 @@
+21:59:13 - Build: Release
+21:59:13 - Mount&Blade Warband WSE2 version: 1.174 1158 Dec 10 2026 14:11:42
+21:59:13 - Bullet Physics version: 3.26
+21:59:13 - FMOD Ex version: 4.44.64
+21:59:13 - WSE netcode version: 10
+21:59:13 - Command line: 
+21:59:13 - Initializing timer...
+21:59:13 - Collecting system info...
+21:59:13 - Dumping system info...
+21:59:13 - -- OS: Windows 11
+21:59:13 -  - Version: 10.0.26100
+21:59:13 -  - Arch: x64
+21:59:13 - -- CPU: AMD Ryzen 5 3600 6-Core Processor (AuthenticAMD)
+21:59:13 -  - Count: 6 (HT)
+21:59:13 - -- Memory: 32665 MB
+21:59:13 -  - Available: 18230 MB
+21:59:13 - -- GPU: GameViewer Virtual Display Adapter
+21:59:13 -  - Memory: 0 MB
+21:59:13 -  - Driver Version: 15.6.5.199
+21:59:13 - -- GPU: NVIDIA GeForce RTX 2070
+21:59:13 -  - Memory: 8192 MB
+21:59:13 -  - Driver Version: 32.0.15.6636
+21:59:13 - Steam API initialized.
+21:59:13 - Performance cores: all 6 cores share efficiency class 0, no preference applied
+21:59:13 - Initializing language...
+21:59:13 - WARNING: Duplicate language string ui_retreated_battle
+21:59:13 - WARNING: Duplicate language string ui_midnight
+21:59:13 - WARNING: Duplicate language string ui_chest
+21:59:13 - WARNING: Duplicate language string ui_group_rename
+21:59:13 - WARNING: Duplicate language string ui_show_framerate
+21:59:13 - WARNING: Duplicate language string ui_off
+21:59:13 - WARNING: Duplicate language string ui_antialiasing
+21:59:13 - WARNING: Duplicate language string ui_module_newer_than_application
+21:59:13 - WARNING: Duplicate language string ui_module_older_than_application
+21:59:13 - WARNING: Duplicate language string ui_difficulty_rating_percentage
+21:59:13 - WARNING: Duplicate language string ui_general_options
+21:59:13 - WARNING: Duplicate language string ui_video_options
+21:59:13 - WARNING: Duplicate language string ui_maximum_framerate
+21:59:13 - WARNING: Duplicate language string ui_estimated_performance
+21:59:13 - WARNING: Duplicate language string ui_enable_sound_variation
+21:59:13 - WARNING: Duplicate language string ui_control_block_direction
+21:59:13 - WARNING: Duplicate language string ui_control_attack_direction
+21:59:13 - WARNING: Duplicate language string ui_play
+21:59:13 - WARNING: Duplicate language string ui_disable_sound
+21:59:13 - WARNING: Duplicate language string ui_disable_music
+21:59:13 - WARNING: Duplicate language string ui_language
+21:59:13 - WARNING: Duplicate language string ui_ondemand_textures
+21:59:13 - WARNING: Duplicate language string ui_options
+21:59:13 - WARNING: Duplicate language string ui_save
+21:59:13 - WARNING: Duplicate language string ui_cancel
+21:59:13 - WARNING: Duplicate language string ui_exit
+21:59:13 - Loading language files...
+21:59:13 - Initializing resource manager...
+21:59:13 - Initializing network manager...
+21:59:13 - Initializing task pool...
+21:59:13 - Initializing sound...
+21:59:13 - Initializing physics...
+21:59:13 - Initializing mission...
+21:59:13 - Initializing game key manager...
+21:59:13 - Initializing render thread manager...
+21:59:13 - Render backend: DXVK 2 (iRenderBackend=1: NVIDIA GeForce RTX 2070 reports Vulkan 1.3, DXVK 3 needs 1.4, probe 181 ms, DXVK 2 accepts this card (cached check), exclusive full screen: dxvk.allowFse = True, frame depth under multisampling: d3d9.customVendorId = 1002), C:\Apps\Steam\steamapps\common\MountBlade Warband\WSE2\dxvk2\x64\d3d9.dll
+21:59:13 - Using Direct3D9Ex
+21:59:13 - Adapter: X8R8G8B8 2560x1440 144Hz
+21:59:22 - Loading resource blacklist...
+21:59:22 - Loading core resources...
+21:59:22 - Loading optional shader resource wse2_shaders
+21:59:22 - Initializing Steam achievement manager...
+21:59:22 - Initializing renderer...
+21:59:22 - Loading font...
+21:59:22 - Initializing window manager...
+21:59:22 - Creating game windows...
+21:59:22 - Initializing device...
+21:59:23 - -- Behavior flags: 0x56
+21:59:23 - -- Device Caps
+21:59:23 -  - DeviceType: 0x1
+21:59:23 -  - VertexShaderVersion: 0xFFFE0300
+21:59:23 -  - PixelShaderVersion: 0xFFFF0300
+21:59:23 -  - DevCaps: 0x1BBEF0
+21:59:23 -  - DevCaps2: 0x51
+21:59:23 -  - Caps: 0x20000
+21:59:23 -  - Caps2: 0x60020000
+21:59:23 -  - Caps3: 0x3A0
+21:59:23 -  - VS20Caps: 0x1
+21:59:23 -  - PS20Caps: 0x1F
+21:59:23 -  - PrimitiveMiscCaps: 0x3FCFF2
+21:59:23 -  - RasterCaps: 0xF732191
+21:59:23 -  - ZCmpCaps: 0xFF
+21:59:23 -  - SrcBlendCaps: 0xFFFF
+21:59:23 -  - DestBlendCaps: 0xFFFF
+21:59:23 -  - AlphaCmpCaps: 0xFF
+21:59:23 -  - TextureFilterCaps: 0x7030700
+21:59:23 -  - StretchRectFilterCaps: 0x3000300
+21:59:23 -  - VertexTextureFilterCaps: 0x3000300
+21:59:23 -  - PresentationIntervals: 0x8000000F
+21:59:23 -  - MaxTextureWidth: 16384
+21:59:23 -  - MaxTextureHeight: 16384
+21:59:23 -  - MaxAnisotropy: 16
+21:59:23 -  - MaxPrimitiveCount: 5592405
+21:59:23 -  - MaxVertexIndex: 16777215
+21:59:23 -  - MaxStreams: 16
+21:59:23 -  - MaxStreamStride: 508
+21:59:23 -  - NumSimultaneousRTs: 4
+21:59:23 - Adapter: X8R8G8B8 2560x1440 60Hz
+21:59:23 - Back buffer: X8R8G8B8 2560x1440 0X
+21:59:23 - Depth stencil: D24X8 2560x1440 0X
+21:59:23 - Present: exclusive fullscreen, DISCARD, 1 back buffer
+21:59:23 - SHADOW MAP filtering: hardware, D24S8 depth texture
+21:59:23 - MULTISAMPLED DEPTH resolve: RESZ through DXVK
+21:59:23 - EFFECT file=mb_wse2_3_0.fxo
+21:59:24 - Loading post effect shaders (HDR: 0, DoF: 0, FXAA: 0, SMAA: 3, PP: 0)...
+21:59:25 - Loaded PostFx shaders...
+21:59:25 - SMAA passes found
+21:59:25 - Shader pair faceshader_high = faceshader_high_skin changes vertex declaration: normal map or special flag differs
+21:59:25 - WARNING: Shader pair faceshader_high_specular = faceshader_high_specular_skin rejected: counterpart is not suitable at this shader quality
+21:59:25 - Shader pair faceshader_simple = faceshader_simple_skin changes vertex declaration: normal map or special flag differs
+21:59:25 - WARNING: Shader pair nospecular_shader_noskin_bump_high = nospecular_shader_skin_bump_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair nospecular_shader_noskin_bump_high_Instanced = nospecular_shader_skin_bump_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair specular_shader_noskin_bump_high = specular_shader_skin_bump_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair specular_shader_noskin_bump_high_Instanced = specular_shader_skin_bump_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair standart_shader_bump_nospec_high = standart_shader_skin_bump_nospec_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair standart_shader_bump_nospec_high_Instanced = standart_shader_skin_bump_nospec_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - Shader pair faceshader_high_skin = faceshader_high changes vertex declaration: normal map or special flag differs
+21:59:25 - WARNING: Shader pair faceshader_high_specular_skin = faceshader_high_specular rejected: counterpart is not suitable at this shader quality
+21:59:25 - Shader pair faceshader_simple_skin = faceshader_simple changes vertex declaration: normal map or special flag differs
+21:59:25 - WARNING: Shader pair nospecular_shader_skin_bump_high = nospecular_shader_noskin_bump_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair nospecular_shader_skin_bump_high_aniso = nospecular_shader_noskin_bump_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair specular_shader_skin_bump_high = specular_shader_noskin_bump_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair specular_shader_skin_bump_high_aniso = specular_shader_noskin_bump_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - WARNING: Shader pair standart_shader_skin_bump_nospec_high = standart_shader_bump_nospec_high rejected: counterpart is not suitable at this shader quality
+21:59:25 - SHADER PAIRS file=wse2_shaders.ini accepted=45 rejected=13 unavailable=0
+21:59:26 - Forcing device reset...
+21:59:26 - Adapter: X8R8G8B8 2560x1440 60Hz
+21:59:26 - Back buffer: X8R8G8B8 2560x1440 0X
+21:59:26 - Depth stencil: D24X8 2560x1440 0X
+21:59:26 - Present: exclusive fullscreen, DISCARD, 1 back buffer
+21:59:26 - Received stats and achievements from Steam
+21:59:26 - Loading settings...
+21:59:26 - RENDER STATS probe: one in 8 constant uploads timed, clock pair 20.4 ns
+21:59:27 - Loading resource test
+21:59:27 - Loading resource textures_face_gen
+21:59:27 - Loading resource shaders
+21:59:27 - Loading resource textures
+21:59:27 - Loading resource ccoop_extra_ui_textures
+21:59:27 - Loading resource materials
+21:59:27 - Loading resource materials_face_gen
+21:59:27 - Loading resource ccoop_extra_ui_materials
+21:59:27 - Loading resource uimeshes
+21:59:27 - Loading resource meshes_face_gen
+21:59:27 - Loading resource helpers
+21:59:27 - Loading resource map_tree_meshes
+21:59:27 - Loading resource map_icon_meshes
+21:59:27 - Loading resource particle_meshes
+21:59:27 - Loading resource skeletons
+21:59:27 - Loading resource tree_meshes
+21:59:27 - Loading resource xtree_meshes
+21:59:27 - Loading resource grass_meshes
+21:59:27 - Loading resource plant_meshes
+21:59:27 - Loading resource body_meshes
+21:59:27 - Loading resource object_meshes
+21:59:27 - Loading resource object_bodies
+21:59:27 - Loading resource goods_meshes
+21:59:27 - Loading resource item_meshes1
+21:59:27 - Loading resource horse_a
+21:59:27 - Loading resource arabian_horses
+21:59:27 - Loading resource arabian_castle
+21:59:27 - Loading resource food
+21:59:27 - Loading resource beards
+21:59:27 - Loading resource armors_b
+21:59:27 - Loading resource armors_c
+21:59:27 - Loading resource armors_d
+21:59:27 - Loading resource armors_e
+21:59:27 - Loading resource armors_f
+21:59:27 - Loading resource armors_g
+21:59:27 - Loading resource armors_h
+21:59:27 - Loading resource armors_i
+21:59:27 - Loading resource boots_b
+21:59:27 - Loading resource boots_c
+21:59:27 - Loading resource helmets
+21:59:27 - Loading resource helmets_b
+21:59:27 - Loading resource village_houses
+21:59:27 - Loading resource village_houses_a
+21:59:27 - Loading resource village_houses_b
+21:59:27 - Loading resource hair
+21:59:27 - Loading resource deneme
+21:59:27 - Loading resource interiors_a
+21:59:27 - Loading resource interiors_b
+21:59:27 - Loading resource interiors_c
+21:59:27 - Loading resource arena
+21:59:27 - Loading resource map_icons_b
+21:59:27 - Loading resource castle_a
+21:59:27 - Loading resource dungeon
+21:59:27 - Loading resource stone_houses
+21:59:27 - Loading resource snowy_houses
+21:59:27 - Loading resource snowy_castle
+21:59:27 - Loading resource helmets_d
+21:59:27 - Loading resource helmets_e
+21:59:27 - Loading resource helmets_f
+21:59:27 - Loading resource castle_b
+21:59:27 - Loading resource square_keep
+21:59:27 - Loading resource anim_b
+21:59:27 - Loading resource shields
+21:59:27 - Loading resource shields_b
+21:59:27 - Loading resource weapon_meshes_c
+21:59:27 - Loading resource xtree_meshes_b
+21:59:27 - Loading resource map_icons_c
+21:59:27 - Loading resource pictures
+21:59:27 - Loading resource user_interface_b
+21:59:27 - Loading resource user_interface_c
+21:59:27 - Loading resource scene_encounter_spot
+21:59:27 - Loading resource interior_thirsty_lion
+21:59:27 - Loading resource scene_small_tavern
+21:59:27 - Loading resource weapon_meshes1
+21:59:27 - Loading resource weapon_meshes_b
+21:59:27 - Loading resource houses1
+21:59:27 - Loading resource wall_meshes1
+21:59:27 - Loading resource town_houses
+21:59:27 - Loading resource doors
+21:59:27 - Loading resource churches
+21:59:27 - Loading resource town_houses_b
+21:59:27 - Loading resource castle_c
+21:59:27 - Loading resource castle_d
+21:59:27 - Loading resource castle_e
+21:59:27 - Loading resource castle_f
+21:59:27 - Loading resource castle_g
+21:59:27 - Loading resource castle_h
+21:59:27 - Loading resource castle_i
+21:59:27 - Loading resource gatehouse
+21:59:27 - Loading resource viking_houses
+21:59:27 - Loading resource fake_houses
+21:59:27 - Loading resource town_houses_c
+21:59:27 - Loading resource banners
+21:59:27 - Loading resource map_flags
+21:59:27 - Loading resource map_flags_b
+21:59:27 - Loading resource map_flags_c
+21:59:27 - Loading resource map_flags_d
+21:59:27 - Loading resource particles_2
+21:59:27 - Loading resource prisons
+21:59:27 - Loading resource prisons_b
+21:59:27 - Loading resource interiors_d
+21:59:27 - Loading resource costumes_b
+21:59:27 - Loading resource costumes_c
+21:59:27 - Loading resource arena_costumes
+21:59:27 - Loading resource boots_a
+21:59:27 - Loading resource terrain_borders
+21:59:27 - Loading resource terrain_borders_b
+21:59:27 - Loading resource terrain_borders_c
+21:59:27 - Loading resource skyboxes
+21:59:27 - Loading resource object_b
+21:59:27 - Loading resource tree_e_meshes
+21:59:27 - Loading resource destroy
+21:59:27 - Loading resource destroy_snowy
+21:59:27 - Loading resource xtree_meshes_c
+21:59:27 - Loading resource grass_meshes_b
+21:59:27 - Loading resource interiors_steppe
+21:59:27 - Loading resource grooming_horse
+21:59:27 - Loading resource town_houses_d
+21:59:27 - Loading resource horses_b
+21:59:27 - Loading resource ani_horse_mounted
+21:59:27 - Loading resource deneme2
+21:59:27 - Loading resource horse_skeleton
+21:59:27 - Loading resource steppe_fake_houses
+21:59:27 - Loading resource weapon_meshes_d
+21:59:27 - Loading resource tableau_shields
+21:59:27 - Loading resource heraldic_armors
+21:59:27 - Loading resource spear
+21:59:27 - Loading resource weapons_e
+21:59:27 - Loading resource weapons_f
+21:59:27 - Loading resource instruments
+21:59:27 - Loading resource sarranid_armors
+21:59:27 - Loading resource custom_banner
+21:59:27 - Loading resource simple_primitives
+21:59:27 - Loading resource ani_man_walk
+21:59:27 - Loading resource ani_twohanded
+21:59:27 - Loading resource ani_onehanded
+21:59:27 - Loading resource ani_death
+21:59:27 - Loading resource ani_stand_guardsman
+21:59:27 - Loading resource ani_human_mounted
+21:59:27 - Loading resource ani_lady_stand
+21:59:27 - Loading resource ani_poses
+21:59:27 - Loading resource ani_stand_shopkeeper
+21:59:27 - Loading resource ani_man_cheer
+21:59:27 - Loading resource ani_stand_onhorse
+21:59:27 - Loading resource ani_throw_stone
+21:59:27 - Loading resource ani_strikes
+21:59:27 - Loading resource ani_equip_arms
+21:59:27 - Loading resource ani_run_p
+21:59:27 - Loading resource ani_run_forward_left_right
+21:59:27 - Loading resource uni_strikes3
+21:59:27 - Loading resource ani_walk_sideways
+21:59:27 - Loading resource ani_run_sideways
+21:59:27 - Loading resource ani_stand
+21:59:27 - Loading resource ani_crouch_down
+21:59:27 - Loading resource ani_low_walk
+21:59:27 - Loading resource ani_turn_man
+21:59:27 - Loading resource ani_attacks_single
+21:59:27 - Loading resource ani_lancer
+21:59:27 - Loading resource ani_attacks
+21:59:27 - Loading resource ani_kicks
+21:59:27 - Loading resource ani_parry_attack
+21:59:27 - Loading resource ani_walk_backward
+21:59:27 - Loading resource ani_run_lookingsides
+21:59:27 - Loading resource ani_defends
+21:59:27 - Loading resource ani_walk_lookingsides
+21:59:27 - Loading resource ani_jump
+21:59:27 - Loading resource ani_wedding
+21:59:27 - Loading resource arabian_props
+21:59:27 - Loading resource uni_jump
+21:59:27 - Loading resource uni_stances
+21:59:27 - Loading resource uni_equip
+21:59:27 - Loading resource uni_strike
+21:59:27 - Loading resource uni_throws
+21:59:27 - Loading resource uni_fistswing
+21:59:27 - Loading resource uni_lord_stand
+21:59:27 - Loading resource uni_defence
+21:59:27 - Loading resource uni_sideways
+21:59:27 - Loading resource dart
+21:59:27 - Loading resource armors_new_a
+21:59:27 - Loading resource armors_new_b
+21:59:27 - Loading resource armors_new_heraldic
+21:59:27 - Loading resource armors_new_arena
+21:59:27 - Loading resource crossbows
+21:59:27 - Loading resource arabian_armors
+21:59:27 - Loading resource rock
+21:59:27 - Loading resource costumes_d
+21:59:27 - Loading resource nordic_helmets
+21:59:27 - Loading resource sarranid_helmets
+21:59:27 - Loading resource sarranid_armor
+21:59:27 - Loading resource raw_materials
+21:59:27 - Loading resource khergit_lady_dress
+21:59:27 - Loading resource vaegir_helmets
+21:59:27 - Loading resource gauntlets_new
+21:59:27 - Loading resource sarranid_lady_dress
+21:59:27 - Loading resource sarranid_boots
+21:59:27 - Loading resource bride_dress
+21:59:27 - Loading resource full_plate_armor
+21:59:27 - Loading resource weapon_meshes_e
+21:59:27 - Loading resource fur_armors_a
+21:59:27 - Loading resource ui_server_filter
+21:59:27 - Loading resource warhorse_new
+21:59:27 - Loading resource ship
+21:59:27 - Loading resource arabian_houses
+21:59:27 - Loading resource object_c
+21:59:27 - Loading resource tree_f
+21:59:27 - Loading resource interiors_arabian
+21:59:27 - Loading resource arabian_village
+21:59:27 - Loading resource valleyProps
+21:59:27 - Loading resource workshops
+21:59:27 - Loading resource barrier_primitives
+21:59:27 - Loading resource town_houses_e
+21:59:27 - Loading resource wb_mp_objects_a
+21:59:27 - Loading resource prisonCart
+21:59:27 - Loading resource ccoop_extra_ui_meshes
+21:59:27 - Loading music...
+21:59:27 - Loading textures...
+21:59:28 - Shader pair faceshader_high = faceshader_high_skin changes vertex declaration: normal map or special flag differs
+21:59:28 - Shader pair faceshader_simple = faceshader_simple_skin changes vertex declaration: normal map or special flag differs
+21:59:28 - Shader pair faceshader_high_skin = faceshader_high changes vertex declaration: normal map or special flag differs
+21:59:28 - Shader pair faceshader_simple_skin = faceshader_simple changes vertex declaration: normal map or special flag differs
+21:59:28 - SHADER PAIRS file=wse2_shaders.ini accepted=45 rejected=13 unavailable=0
+21:59:28 - WARNING: Failed to find suitable shader for sea_shader_ffp
+21:59:28 - MESH SHADER CENSUS meshes=7243 gpuskinned=779 cpuskinned=4 skinshader_nodata=0 pairedskin=221 pairednoskin=133
+21:59:28 - Reading module data...
+21:59:28 - Loading item modifiers...
+21:59:28 - Loading flora kinds...
+21:59:28 - Loading ground specs...
+21:59:28 - Loading skyboxes...
+21:59:28 - Reading settings data...
+21:59:28 - Loading sounds...
+21:59:29 - Unable to map sound snd_release_crossbow_medium
+21:59:29 - Unable to map sound snd_release_crossbow_far
+21:59:29 - Unable to map sound snd_bullet_hit_body
+21:59:29 - Unable to map sound snd_player_hit_by_bullet
+21:59:29 - Loading particle systems...
+21:59:29 - Loading skins...
+21:59:29 - SKIN man skeleton=skel_human head=1.577 skel_human head=1.577 offset=0.000
+21:59:29 - SKIN woman skeleton=skel_human head=1.577 skel_human head=1.577 offset=0.000
+21:59:29 - Loading scene props...
+21:59:29 - Loading menus...
+21:59:29 - Loading tableau materials...
+21:59:29 - Loading presentations...
+21:59:29 - Unable to map presentation prsnt_game_start
+21:59:29 - Unable to map presentation prsnt_game_escape
+21:59:29 - Unable to map presentation prsnt_wse_mission_debug_window
+21:59:29 - Loading scripts...
+21:59:29 - Unable to map script game_check_party_sees_party
+21:59:29 - Unable to map script game_get_party_speed_multiplier
+21:59:29 - Unable to map script game_missile_launch
+21:59:29 - Unable to map script game_missile_dives_into_water
+21:59:29 - Unable to map script game_troop_upgrades_button_clicked
+21:59:29 - Unable to map script game_character_screen_requested
+21:59:29 - Unable to map script wse_chat_message_received
+21:59:29 - Unable to map script wse_console_command_received
+21:59:29 - Unable to map script wse_game_saved
+21:59:29 - Unable to map script wse_multiplayer_message_received
+21:59:29 - Unable to map script wse_get_agent_scale
+21:59:29 - Unable to map script wse_window_opened
+21:59:29 - Unable to map script wse_savegame_loaded
+21:59:29 - Unable to map script wse_get_server_info
+21:59:29 - Unable to map script wse_initial_window_start
+21:59:29 - Unable to map script wse_camp_button_clicked
+21:59:29 - Loading map icons...
+21:59:29 - Loading strings...
+21:59:29 - Loading quick strings...
+21:59:29 - Loading meshes...
+21:59:29 - Loading item kinds...
+21:59:29 - Loading conversations...
+21:59:29 - Loading mission templates...
+21:59:29 - Loading party templates...
+21:59:29 - Loading post effects...
+21:59:29 - Loading actions...
+21:59:29 - WARNING: Failed to get skeleton animation equip_musket
+21:59:29 - WARNING: Failed to get skeleton animation crouch_stand_man
+21:59:29 - WARNING: Failed to get skeleton animation crouch_greatsword_cstance
+21:59:29 - WARNING: Failed to get skeleton animation crouch_staff_cstance
+21:59:29 - WARNING: Failed to get skeleton animation crouch_fire_pistol
+21:59:29 - WARNING: Failed to get skeleton animation man_reload
+21:59:29 - WARNING: Failed to get skeleton animation crouch_staff_cstance_attack
+21:59:29 - WARNING: Failed to get skeleton animation spear_thrust_overhead
+21:59:29 - WARNING: Failed to get skeleton animation reload_pistol_new
+21:59:29 - WARNING: Failed to get skeleton animation musket_upper_swing
+21:59:29 - WARNING: Failed to get skeleton animation musket_thrust_forward
+21:59:29 - WARNING: Failed to get skeleton animation musket_thrust_forward_parry
+21:59:29 - WARNING: Failed to get skeleton animation equip_pistol
+21:59:29 - Initializing lua...
+21:59:29 - Loading post effect shaders (HDR: 0, DoF: 0, FXAA: 0, SMAA: 3, PP: 0)...
+21:59:30 - Loaded PostFx shaders...
+21:59:30 - SMAA passes found
+21:59:30 - Loading time: 7657
+21:59:35 - Creating game...
+21:59:35 - Loading setting data...
+21:59:35 - Loading game...
+21:59:35 - Loading map...
+21:59:35 - Initializing map...
+21:59:35 - Initializing meta mission...
+21:59:35 - Launching game...
+21:59:35 - Loading post effect shaders (HDR: 0, DoF: 0, FXAA: 0, SMAA: 3, PP: 0)...
+21:59:36 - Loaded PostFx shaders...
+21:59:36 - SMAA passes found
+21:59:36 - FRAME DEPTH off: depth effects are off, so there is no depth texture to fill
+21:59:37 - RENDER STATS frames=1569 draw=0/16.7/518 earlyz=0/0.0/0 instdraw=0/0.0/0 inst=0/0.0/0 tris=0/7201.5/396269 meshes=5/16.8/681 batched=0/0.0/0 enttested=0/15.7/572 entvisible=0/2.1/50 cpuskin=0/0.0/0 gpuskin=0/0.4/70 shaders=0/3.4/14 charshadow=0/0.1/2 shadowrender=0/0.0/2 shadowdefer=0/0.0/0 bonearray=0/0.0/0 boneelem=0/0.4/70 pairedskin=0/0.3/12 pairednoskin=0/0.0/0 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/373.6/20648 mainms=0.01/1.24/976.53 renderms=0.00/0.36/97.17 fxms=0.00/0.02/1.43 fxconstms=0.00/0.00/0.23 movems=0.01/1.23/976.52 submitms=0.00/0.01/0.15 scenems=0.00/0.00/0.12 entms=0.00/0.00/0.12 cshadms=0.00/0.00/0.03 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.00/0.09/96.70 waitms=0.00/2.14/1249.47 ctxms=0.00/0.00/1.23 gbassignms=0.00/0.01/2.48 gbwritems=0.00/0.10/96.69 gbsortms=0.00/0.00/0.01 gbsnapms=0.00/0.00/0.16
+21:59:38 - Starting map meeting_scene_plain in mode conversation_encounter
+21:59:38 - Physics threads: 10 of 12
+21:59:38 - SKY CUBE no box and no walkable ground, no probe baked
+21:59:38 - Loading post effect shaders (HDR: 0, DoF: 0, FXAA: 0, SMAA: 3, PP: 0)...
+21:59:39 - Loaded PostFx shaders...
+21:59:39 - SMAA passes found
+21:59:48 - RENDER STATS frames=860 draw=0/40.7/148 earlyz=0/0.0/0 instdraw=0/2.8/6 inst=0/2.8/6 tris=0/22980.5/107028 meshes=0/40.8/148 batched=0/0.0/0 enttested=0/51.7/268 entvisible=0/6.7/36 cpuskin=0/0.0/0 gpuskin=0/6.0/15 shaders=0/17.1/19 charshadow=0/1.1/2 shadowrender=0/0.2/2 shadowdefer=0/0.0/0 bonearray=0/3.4/9 boneelem=0/2.6/7 pairedskin=0/0.3/6 pairednoskin=0/1.9/4 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/2602.6/5683 mainms=0.13/0.34/22.70 renderms=0.00/0.37/25.36 fxms=0.00/0.11/1.13 fxconstms=0.00/0.02/0.21 movems=0.11/0.30/20.92 submitms=0.00/0.04/1.78 scenems=0.00/0.02/1.77 entms=0.00/0.02/1.77 cshadms=0.00/0.01/0.05 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.00/0.12/8.20 waitms=0.00/1.59/1229.80 ctxms=0.00/0.02/2.28 gbassignms=0.00/0.01/5.58 gbwritems=0.00/0.08/1.92 gbsortms=0.00/0.00/0.02 gbsnapms=0.00/0.01/0.13
+21:59:58 - RENDER STATS frames=905 draw=32/34.6/45 earlyz=0/0.0/0 instdraw=3/3.0/3 inst=3/3.0/3 tris=16644/18083.8/23883 meshes=32/34.6/45 batched=0/0.0/0 enttested=39/39.0/39 entvisible=5/5.0/5 cpuskin=0/0.0/0 gpuskin=5/6.0/10 shaders=17/17.4/19 charshadow=1/1.0/1 shadowrender=0/0.2/1 shadowdefer=0/0.0/0 bonearray=3/3.6/6 boneelem=2/2.4/4 pairedskin=0/0.0/0 pairednoskin=2/2.0/2 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=2362/2552.7/3321 mainms=0.12/0.24/0.76 renderms=0.17/0.42/0.92 fxms=0.06/0.12/0.49 fxconstms=0.01/0.01/0.33 movems=0.10/0.21/0.70 submitms=0.02/0.04/0.13 scenems=0.01/0.02/0.10 entms=0.01/0.02/0.10 cshadms=0.00/0.01/0.07 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.04/0.20/0.41 waitms=0.00/0.22/0.43 ctxms=0.01/0.02/0.26 gbassignms=0.00/0.01/0.04 gbwritems=0.02/0.17/0.38 gbsortms=0.00/0.00/0.03 gbsnapms=0.00/0.00/0.02
+22:00:08 - RENDER STATS frames=904 draw=32/34.6/45 earlyz=0/0.0/0 instdraw=3/3.0/3 inst=3/3.0/3 tris=16644/18077.4/23883 meshes=32/34.6/45 batched=0/0.0/0 enttested=39/39.0/39 entvisible=5/5.0/5 cpuskin=0/0.0/0 gpuskin=5/6.0/10 shaders=17/17.4/19 charshadow=1/1.0/1 shadowrender=0/0.2/1 shadowdefer=0/0.0/0 bonearray=3/3.6/6 boneelem=2/2.4/4 pairedskin=0/0.0/0 pairednoskin=2/2.0/2 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=2362/2551.9/3321 mainms=0.12/0.24/0.60 renderms=0.16/0.38/0.63 fxms=0.06/0.11/0.29 fxconstms=0.00/0.01/0.33 movems=0.10/0.20/0.52 submitms=0.02/0.04/0.21 scenems=0.01/0.02/0.17 entms=0.01/0.02/0.17 cshadms=0.00/0.01/0.02 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.05/0.17/0.32 waitms=0.00/0.19/0.45 ctxms=0.01/0.02/0.08 gbassignms=0.00/0.01/0.02 gbwritems=0.02/0.14/0.27 gbsortms=0.00/0.00/0.01 gbsnapms=0.00/0.00/0.02
+22:00:18 - RENDER STATS frames=900 draw=0/33.8/90 earlyz=0/0.0/0 instdraw=0/3.0/6 inst=0/3.0/6 tris=0/18082.8/47766 meshes=29/33.8/45 batched=0/0.0/0 enttested=39/39.0/39 entvisible=5/5.0/5 cpuskin=0/0.0/0 gpuskin=0/6.0/20 shaders=0/17.4/19 charshadow=1/1.0/1 shadowrender=0/0.2/1 shadowdefer=0/0.0/0 bonearray=0/3.6/12 boneelem=0/2.4/8 pairedskin=0/0.0/0 pairednoskin=0/2.0/4 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/2534.8/6642 mainms=0.11/0.27/21.09 renderms=0.15/0.42/86.28 fxms=0.00/0.10/0.30 fxconstms=0.00/0.01/0.29 movems=0.10/0.24/21.04 submitms=0.02/0.03/0.08 scenems=0.01/0.02/0.05 entms=0.01/0.02/0.05 cshadms=0.00/0.01/0.03 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.03/0.11/0.30 waitms=0.00/0.17/54.98 ctxms=0.01/0.02/0.06 gbassignms=0.00/0.01/0.04 gbwritems=0.01/0.08/0.26 gbsortms=0.00/0.00/0.02 gbsnapms=0.00/0.00/0.03
+22:00:23 - Starting map random_scene_plain in mode lead_charge
+22:00:28 - RENDER STATS frames=630 draw=6/1990.8/7045 earlyz=0/0.0/0 instdraw=0/405.0/1282 inst=0/645.0/1985 tris=184/490065.9/1695233 meshes=6/2242.4/7757 batched=0/178.2/547 enttested=0/714.3/2060 entvisible=0/393.1/1193 cpuskin=0/0.0/0 gpuskin=0/894.2/2871 shaders=3/20.5/31 charshadow=0/21.1/77 shadowrender=0/3.2/44 shadowdefer=0/0.0/0 bonearray=0/569.3/1827 boneelem=0/324.9/1044 pairedskin=0/0.0/0 pairednoskin=0/372.5/1142 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=147/136130.8/448582 mainms=0.02/8.21/382.62 renderms=0.00/2.73/26.48 fxms=0.01/0.68/3.05 fxconstms=0.00/0.32/2.04 movems=0.02/6.07/382.60 submitms=0.00/2.14/15.32 scenems=0.00/2.11/15.30 entms=0.00/2.10/15.29 cshadms=0.00/0.09/0.70 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.01/0.70/19.27 waitms=0.00/0.70/19.40 ctxms=0.00/0.03/4.80 gbassignms=0.00/0.29/3.68 gbwritems=0.00/0.12/10.05 gbsortms=0.00/0.13/0.68 gbsnapms=0.00/0.25/1.12
+22:00:39 - RENDER STATS frames=470 draw=5547/5794.1/11554 earlyz=0/0.0/0 instdraw=1258/1324.1/2667 inst=1950/2004.7/4024 tris=1310616/1397385.1/2767452 meshes=6249/6458.8/7356 batched=546/562.7/571 enttested=2055/2057.9/2060 entvisible=1180/1207.3/1240 cpuskin=0/0.0/0 gpuskin=2688/2752.3/2850 shaders=21/30.9/31 charshadow=71/85.6/108 shadowrender=0/4.7/27 shadowdefer=0/0.0/0 bonearray=1710/1754.3/1820 boneelem=978/998.0/1032 pairedskin=0/0.0/0 pairednoskin=1130/1153.9/1182 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=399738/410441.7/426571 mainms=17.33/21.32/323.91 renderms=6.43/7.49/10.01 fxms=1.62/1.80/2.63 fxconstms=0.73/0.88/2.75 movems=11.11/14.75/317.29 submitms=6.08/6.57/8.36 scenems=6.06/6.56/8.35 entms=6.05/6.54/8.32 cshadms=0.20/0.32/0.68 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=1.52/1.80/2.43 waitms=0.00/1.65/2.33 ctxms=0.02/0.04/0.09 gbassignms=0.67/0.81/1.15 gbwritems=0.13/0.20/0.61 gbsortms=0.00/0.40/0.82 gbsnapms=0.64/0.74/1.21
+22:00:50 - RENDER STATS frames=407 draw=4482/6169.5/7654 earlyz=0/0.0/0 instdraw=381/1410.6/2394 inst=484/2021.8/3602 tris=1237808/1526626.6/1743696 meshes=6416/6781.8/7167 batched=534/554.4/574 enttested=2058/2062.4/2066 entvisible=1205/1265.2/1311 cpuskin=0/0.0/0 gpuskin=2716/2843.3/2999 shaders=17/29.3/31 charshadow=86/95.2/102 shadowrender=0/7.9/35 shadowdefer=0/0.0/0 bonearray=1736/1830.4/1935 boneelem=980/1012.9/1064 pairedskin=0/0.0/0 pairednoskin=1142/1173.4/2364 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=404686/426407.7/455631 mainms=17.90/22.15/324.90 renderms=6.86/8.20/31.15 fxms=1.54/1.88/2.41 fxconstms=0.75/0.93/3.03 movems=11.42/15.09/318.11 submitms=6.32/7.06/8.12 scenems=6.31/7.05/8.11 entms=6.29/7.03/8.08 cshadms=0.20/0.37/0.68 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=1.76/2.21/25.14 waitms=0.00/2.05/23.96 ctxms=0.04/0.05/0.22 gbassignms=0.73/0.98/3.56 gbwritems=0.20/0.34/4.44 gbsortms=0.00/0.41/0.84 gbsnapms=0.68/0.78/1.07
+22:01:00 - RENDER STATS frames=447 draw=3440/5732.5/7246 earlyz=0/0.0/0 instdraw=808/1377.0/1745 inst=1099/1825.7/2267 tris=1085102/1709987.7/2034882 meshes=3734/6174.0/7772 batched=330/459.5/557 enttested=2066/2068.9/2072 entvisible=774/1211.9/1374 cpuskin=0/0.0/0 gpuskin=1614/2630.9/3197 shaders=23/29.6/31 charshadow=46/86.6/100 shadowrender=0/10.6/53 shadowdefer=0/0.0/0 bonearray=1074/1723.8/2051 boneelem=540/907.1/1146 pairedskin=0/0.0/0 pairednoskin=630/1039.3/1294 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=241887/394831.8/484242 mainms=17.18/22.68/326.88 renderms=4.50/7.55/10.65 fxms=1.11/1.75/2.39 fxconstms=0.46/0.82/1.39 movems=11.31/15.99/319.47 submitms=4.33/6.68/8.72 scenems=4.32/6.67/8.71 entms=4.30/6.64/8.69 cshadms=0.13/0.34/0.72 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=1.19/2.00/3.41 waitms=0.00/1.85/3.23 ctxms=0.04/0.05/0.24 gbassignms=0.46/0.89/1.77 gbwritems=0.16/0.32/0.91 gbsortms=0.00/0.37/0.64 gbsnapms=0.42/0.72/1.26
+22:01:11 - RENDER STATS frames=664 draw=0/1323.8/5441 earlyz=0/0.0/0 instdraw=0/284.2/1384 inst=0/362.6/1710 tris=0/507372.2/1820103 meshes=101/1396.5/3691 batched=0/108.3/327 enttested=0/1383.3/2071 entvisible=0/298.8/762 cpuskin=0/0.0/0 gpuskin=0/569.0/2369 shaders=0/20.9/31 charshadow=0/43.4/83 shadowrender=0/4.2/36 shadowdefer=0/0.0/0 bonearray=0/387.9/1535 boneelem=0/182.1/932 pairedskin=0/0.0/0 pairednoskin=0/201.9/1026 particles=0/0.4/2 lockfail=0/0.0/0 fxregs=0/88967.7/359647 mainms=0.03/11.49/338.46 renderms=0.00/1.99/21.42 fxms=0.00/0.53/2.06 fxconstms=0.00/0.21/2.08 movems=0.02/9.76/337.48 submitms=0.01/1.72/5.12 scenems=0.00/1.70/5.10 entms=0.00/1.69/5.07 cshadms=0.00/0.17/0.55 partms=0.00/0.00/0.01 reflms=0.00/0.00/0.00 rlockms=0.05/0.56/2.00 waitms=0.00/0.47/12.13 ctxms=0.00/0.04/0.12 gbassignms=0.01/0.17/1.15 gbwritems=0.01/0.16/0.64 gbsortms=0.00/0.07/0.38 gbsnapms=0.02/0.19/0.54
+22:01:21 - RENDER STATS frames=657 draw=0/669.1/3385 earlyz=0/0.0/0 instdraw=0/92.5/740 inst=0/121.0/984 tris=0/276856.8/1365397 meshes=31/700.6/3625 batched=0/42.0/229 enttested=0/1472.7/2071 entvisible=0/127.3/767 cpuskin=0/0.0/0 gpuskin=0/202.5/1530 shaders=0/22.6/31 charshadow=0/40.5/107 shadowrender=0/4.3/53 shadowdefer=0/0.0/4 bonearray=0/143.2/1044 boneelem=0/59.3/486 pairedskin=0/0.0/0 pairednoskin=0/62.9/550 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/35994.7/234048 mainms=0.06/12.47/322.74 renderms=0.00/1.37/112.73 fxms=0.00/0.44/40.99 fxconstms=0.00/0.12/1.63 movems=0.04/11.68/321.75 submitms=0.01/0.79/4.60 scenems=0.00/0.76/4.55 entms=0.00/0.74/4.53 cshadms=0.00/0.15/0.85 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.07/0.32/3.32 waitms=0.00/0.31/18.61 ctxms=0.00/0.03/0.10 gbassignms=0.01/0.08/2.85 gbwritems=0.03/0.10/0.97 gbsortms=0.00/0.03/0.25 gbsnapms=0.01/0.10/0.56
+22:01:32 - RENDER STATS frames=459 draw=0/2117.5/4852 earlyz=0/0.0/0 instdraw=0/384.4/904 inst=0/542.9/1319 tris=0/921628.9/2079389 meshes=561/2271.6/4418 batched=43/157.5/278 enttested=2066/2067.3/2068 entvisible=136/545.9/939 cpuskin=0/0.0/0 gpuskin=0/964.5/2370 shaders=0/30.2/32 charshadow=47/79.3/109 shadowrender=0/6.1/31 shadowdefer=0/0.0/0 bonearray=0/692.6/1591 boneelem=0/272.0/780 pairedskin=0/0.0/0 pairednoskin=0/303.5/860 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/148389.4/357672 mainms=13.57/22.51/327.48 renderms=0.00/3.05/6.45 fxms=0.00/0.87/2.03 fxconstms=0.00/0.36/1.48 movems=12.78/19.52/323.43 submitms=0.77/2.99/5.52 scenems=0.76/2.97/5.50 entms=0.73/2.95/5.47 cshadms=0.15/0.24/0.52 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.23/0.75/3.42 waitms=0.00/0.64/3.23 ctxms=0.03/0.03/0.26 gbassignms=0.05/0.27/1.59 gbwritems=0.06/0.13/1.35 gbsortms=0.00/0.12/0.35 gbsnapms=0.08/0.30/0.92
+22:01:43 - RENDER STATS frames=406 draw=0/1970.3/8169 earlyz=0/0.0/0 instdraw=0/414.0/1880 inst=0/576.1/2513 tris=0/697813.0/2579459 meshes=324/2137.1/7786 batched=33/167.8/465 enttested=2061/2067.8/2080 entvisible=85/469.1/1473 cpuskin=0/0.0/0 gpuskin=0/887.7/3866 shaders=0/29.6/31 charshadow=30/67.8/428 shadowrender=0/2.9/19 shadowdefer=0/0.0/0 bonearray=0/602.2/2596 boneelem=0/285.5/1270 pairedskin=0/0.0/0 pairednoskin=0/330.7/1472 particles=0/0.2/2 lockfail=0/0.0/0 fxregs=0/136000.3/578490 mainms=14.09/25.29/332.36 renderms=0.00/2.90/10.67 fxms=0.00/0.79/2.67 fxconstms=0.00/0.31/1.59 movems=13.35/22.68/328.54 submitms=0.50/2.61/8.35 scenems=0.49/2.60/8.34 entms=0.47/2.57/8.31 cshadms=0.11/0.22/1.17 partms=0.00/0.00/0.01 reflms=0.00/0.00/0.00 rlockms=0.18/0.81/4.40 waitms=0.00/0.68/4.10 ctxms=0.03/0.05/0.10 gbassignms=0.03/0.31/2.54 gbwritems=0.05/0.16/1.34 gbsortms=0.00/0.11/0.49 gbsnapms=0.06/0.28/1.08
+22:01:54 - RENDER STATS frames=376 draw=0/1592.6/7533 earlyz=0/0.0/0 instdraw=0/315.2/1602 inst=0/392.1/2132 tris=0/721452.5/1871549 meshes=480/1684.8/8063 batched=46/119.4/520 enttested=2077/2084.9/2089 entvisible=124/416.2/1442 cpuskin=0/0.0/0 gpuskin=0/691.3/3258 shaders=0/30.3/32 charshadow=47/69.4/112 shadowrender=0/6.0/24 shadowdefer=0/0.0/0 bonearray=0/499.0/2100 boneelem=0/192.2/1158 pairedskin=0/0.0/0 pairednoskin=0/219.0/1304 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/108121.9/495312 mainms=15.45/28.63/335.85 renderms=0.00/2.42/11.49 fxms=0.00/0.70/2.49 fxconstms=0.00/0.26/1.44 movems=14.49/26.39/331.94 submitms=0.74/2.24/8.18 scenems=0.73/2.23/8.16 entms=0.70/2.20/8.13 cshadms=0.15/0.25/0.65 partms=0.00/0.00/0.01 reflms=0.00/0.00/0.00 rlockms=0.22/0.66/5.67 waitms=0.00/0.57/5.50 ctxms=0.03/0.05/0.18 gbassignms=0.04/0.24/3.22 gbwritems=0.04/0.14/1.60 gbsortms=0.00/0.08/0.60 gbsnapms=0.07/0.23/1.48
+22:02:05 - RENDER STATS frames=266 draw=0/5254.1/8231 earlyz=0/0.0/0 instdraw=0/1032.6/1780 inst=0/1465.8/2385 tris=0/1457164.6/1941792 meshes=891/5665.6/8836 batched=92/389.1/568 enttested=2072/2080.9/2087 entvisible=376/1103.1/1583 cpuskin=0/0.0/0 gpuskin=0/2309.4/3573 shaders=0/30.8/32 charshadow=47/82.9/108 shadowrender=0/4.6/14 shadowdefer=0/0.0/0 bonearray=0/1528.3/2295 boneelem=0/781.2/1278 pairedskin=0/0.0/0 pairednoskin=0/893.8/1458 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/351141.3/541208 mainms=21.05/38.51/342.43 renderms=0.00/7.20/14.81 fxms=0.00/1.70/3.27 fxconstms=0.00/0.83/2.11 movems=17.07/32.63/335.10 submitms=1.81/5.89/8.96 scenems=1.80/5.88/8.95 entms=1.78/5.85/8.91 cshadms=0.16/0.26/0.51 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.33/2.06/7.28 waitms=0.00/1.95/7.10 ctxms=0.03/0.05/0.19 gbassignms=0.07/1.07/5.77 gbwritems=0.05/0.26/0.89 gbsortms=0.00/0.34/0.71 gbsnapms=0.14/0.66/1.48
+22:02:16 - RENDER STATS frames=271 draw=48/4012.0/7614 earlyz=0/0.0/0 instdraw=1/889.9/1699 inst=1/1156.2/2207 tris=2205/1274940.1/2013429 meshes=1413/4277.4/8128 batched=136/323.2/514 enttested=2062/2066.6/2073 entvisible=350/875.1/1480 cpuskin=0/0.0/0 gpuskin=0/1751.3/3275 shaders=5/28.5/30 charshadow=20/78.9/114 shadowrender=0/5.3/23 shadowdefer=0/0.0/0 bonearray=0/1178.4/2113 boneelem=0/572.9/1162 pairedskin=0/0.0/0 pairednoskin=0/662.7/1408 particles=0/0.4/2 lockfail=0/0.0/0 fxregs=766/265928.6/496342 mainms=26.97/38.02/363.28 renderms=2.02/5.40/13.22 fxms=0.03/1.34/2.50 fxconstms=0.01/0.63/2.09 movems=24.36/33.31/355.55 submitms=1.91/4.72/7.96 scenems=1.90/4.70/7.95 entms=1.88/4.68/7.92 cshadms=0.08/0.20/0.34 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.49/1.50/7.08 waitms=0.00/1.37/6.25 ctxms=0.04/0.05/0.12 gbassignms=0.13/0.70/5.34 gbwritems=0.06/0.23/1.32 gbsortms=0.00/0.24/0.56 gbsnapms=0.20/0.51/1.12
+22:02:26 - RENDER STATS frames=290 draw=0/2732.4/8906 earlyz=0/0.0/0 instdraw=0/542.7/1924 inst=0/846.5/2680 tris=0/738171.9/1872943 meshes=1641/3061.9/9667 batched=171/286.1/634 enttested=2054/2059.8/2063 entvisible=343/621.3/1701 cpuskin=0/0.0/0 gpuskin=0/1271.8/3927 shaders=0/28.3/29 charshadow=18/69.8/174 shadowrender=0/2.5/10 shadowdefer=0/0.0/0 bonearray=0/839.0/2495 boneelem=0/432.9/1432 pairedskin=0/0.0/0 pairednoskin=0/502.6/1654 particles=0/0.7/2 lockfail=0/0.0/0 fxregs=0/192533.3/591729 mainms=19.59/37.06/344.36 renderms=0.00/3.84/22.59 fxms=0.00/1.00/3.21 fxconstms=0.00/0.43/1.61 movems=17.38/33.61/340.65 submitms=1.91/3.45/9.47 scenems=1.90/3.44/9.46 entms=1.88/3.41/9.44 cshadms=0.09/0.22/0.63 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.47/1.07/15.34 waitms=0.00/0.92/15.08 ctxms=0.02/0.03/0.06 gbassignms=0.15/0.47/11.53 gbwritems=0.07/0.17/2.64 gbsortms=0.00/0.18/0.70 gbsnapms=0.19/0.38/1.81
+22:02:37 - RENDER STATS frames=238 draw=1601/5360.4/8595 earlyz=0/0.0/0 instdraw=198/1136.5/1880 inst=216/1613.8/2558 tris=779222/1480878.9/2117195 meshes=2852/5834.4/9287 batched=225/392.1/589 enttested=2056/2066.5/2075 entvisible=622/1141.1/1632 cpuskin=0/0.0/0 gpuskin=1104/2448.3/3765 shaders=16/28.6/30 charshadow=46/84.0/115 shadowrender=0/2.9/13 shadowdefer=0/0.0/0 bonearray=823/1600.9/2399 boneelem=272/847.5/1366 pairedskin=0/0.0/0 pairednoskin=0/981.5/1580 particles=0/1.0/2 lockfail=0/0.0/0 fxregs=160126/368425.5/567682 mainms=28.81/43.06/346.97 renderms=3.80/7.58/23.59 fxms=0.60/1.71/3.02 fxconstms=0.27/0.83/2.57 movems=24.33/36.96/338.52 submitms=3.55/6.11/9.05 scenems=3.54/6.09/8.99 entms=3.51/6.07/8.97 cshadms=0.13/0.23/0.43 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.90/2.36/16.07 waitms=0.00/2.11/14.89 ctxms=0.02/0.05/0.19 gbassignms=0.34/1.22/6.12 gbwritems=0.10/0.34/4.54 gbsortms=0.00/0.35/0.73 gbsnapms=0.34/0.71/1.49
+22:02:48 - RENDER STATS frames=257 draw=0/3721.9/8792 earlyz=0/0.0/0 instdraw=0/740.3/1893 inst=0/1091.3/2467 tris=0/1033373.6/3021944 meshes=289/4043.2/8851 batched=40/290.8/539 enttested=2058/2066.4/2073 entvisible=149/789.1/1536 cpuskin=0/0.0/0 gpuskin=0/1668.7/4016 shaders=0/27.4/31 charshadow=17/62.7/171 shadowrender=0/3.6/11 shadowdefer=0/0.0/0 bonearray=0/1094.7/2776 boneelem=0/574.0/1302 pairedskin=0/0.0/0 pairednoskin=0/660.2/1632 particles=0/1.1/2 lockfail=0/0.0/0 fxregs=0/253957.7/608199 mainms=23.43/39.82/349.46 renderms=0.00/5.47/14.78 fxms=0.00/1.29/3.01 fxconstms=0.00/0.59/1.84 movems=19.46/35.53/341.27 submitms=0.82/4.28/8.79 scenems=0.81/4.27/8.77 entms=0.79/4.25/8.75 cshadms=0.08/0.20/0.57 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.21/1.69/9.33 waitms=0.00/1.29/9.03 ctxms=0.03/0.06/0.13 gbassignms=0.03/0.87/8.16 gbwritems=0.05/0.25/1.22 gbsortms=0.00/0.24/0.70 gbsnapms=0.06/0.50/1.52
+22:02:59 - RENDER STATS frames=256 draw=0/3983.2/8335 earlyz=0/0.0/0 instdraw=0/809.5/1800 inst=0/1162.9/2449 tris=0/993502.0/1849278 meshes=767/4349.9/8984 batched=93/313.4/566 enttested=2056/2059.7/2065 entvisible=186/799.8/1556 cpuskin=0/0.0/0 gpuskin=0/1736.8/3619 shaders=0/29.2/32 charshadow=26/81.0/152 shadowrender=0/3.0/9 shadowdefer=0/0.0/0 bonearray=0/1120.2/2295 boneelem=0/616.7/1324 pairedskin=0/0.0/0 pairednoskin=0/712.9/1522 particles=0/0.8/2 lockfail=0/0.0/0 fxregs=0/264981.8/547715 mainms=19.73/41.44/349.26 renderms=0.00/5.74/18.23 fxms=0.00/1.34/2.70 fxconstms=0.00/0.62/2.00 movems=18.24/37.05/341.29 submitms=1.02/4.39/9.35 scenems=1.01/4.38/9.34 entms=0.98/4.36/9.31 cshadms=0.12/0.25/0.49 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.28/1.78/11.54 waitms=0.00/1.47/11.01 ctxms=0.03/0.05/0.11 gbassignms=0.06/0.93/8.08 gbwritems=0.05/0.26/2.45 gbsortms=0.00/0.27/0.68 gbsnapms=0.11/0.52/1.70
+22:03:10 - RENDER STATS frames=253 draw=0/3628.4/8606 earlyz=0/0.0/0 instdraw=0/756.6/1982 inst=0/1000.6/2468 tris=0/1205392.9/2456670 meshes=1817/3827.0/9097 batched=166/266.8/484 enttested=2052/2056.4/2059 entvisible=403/733.3/1456 cpuskin=0/0.0/0 gpuskin=0/1529.5/3582 shaders=0/30.6/32 charshadow=46/86.3/118 shadowrender=1/15.4/53 shadowdefer=0/0.1/21 bonearray=0/1016.5/2248 boneelem=0/513.1/1334 pairedskin=0/0.0/0 pairednoskin=0/574.7/1464 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/236436.7/548715 mainms=30.34/40.99/346.19 renderms=0.00/5.36/37.74 fxms=0.00/1.26/2.61 fxconstms=0.00/0.57/1.61 movems=27.83/36.81/338.94 submitms=2.26/4.18/8.82 scenems=2.24/4.16/8.80 entms=2.22/4.14/8.78 cshadms=0.20/0.30/0.54 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.55/1.71/30.85 waitms=0.00/1.45/30.73 ctxms=0.04/0.05/0.21 gbassignms=0.15/0.81/8.03 gbwritems=0.09/0.30/6.39 gbsortms=0.00/0.21/0.60 gbsnapms=0.23/0.47/1.03
+22:03:21 - RENDER STATS frames=226 draw=0/5365.8/8621 earlyz=0/0.0/0 instdraw=0/1217.2/2024 inst=0/1596.8/2609 tris=0/1563113.0/2230149 meshes=1232/5752.5/9254 batched=140/383.1/580 enttested=2053/2060.5/2071 entvisible=334/1070.9/1550 cpuskin=0/0.0/0 gpuskin=0/2363.3/3675 shaders=0/30.8/32 charshadow=32/75.0/203 shadowrender=0/10.6/26 shadowdefer=0/0.0/0 bonearray=0/1527.8/2309 boneelem=0/835.5/1366 pairedskin=0/0.0/0 pairednoskin=0/954.0/1576 particles=0/1.0/2 lockfail=0/0.0/0 fxregs=0/357951.4/556038 mainms=21.15/44.98/356.38 renderms=0.00/7.61/27.19 fxms=0.00/1.70/3.37 fxconstms=0.00/0.80/1.60 movems=19.15/39.11/354.42 submitms=1.90/5.87/9.35 scenems=1.89/5.86/9.33 entms=1.86/5.83/9.30 cshadms=0.13/0.25/0.54 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.49/2.30/18.49 waitms=0.00/2.14/18.10 ctxms=0.04/0.05/0.13 gbassignms=0.13/1.23/14.36 gbwritems=0.08/0.32/2.96 gbsortms=0.00/0.35/0.71 gbsnapms=0.18/0.68/1.35
+22:03:32 - RENDER STATS frames=286 draw=0/1636.8/3572 earlyz=0/0.0/0 instdraw=0/359.0/946 inst=0/451.0/1167 tris=0/592009.9/1302442 meshes=1009/1722.5/3519 batched=86/163.1/292 enttested=2063/2068.4/2074 entvisible=234/395.4/798 cpuskin=0/0.0/0 gpuskin=0/714.9/1585 shaders=0/29.6/31 charshadow=44/62.0/102 shadowrender=0/5.8/39 shadowdefer=0/0.0/0 bonearray=0/494.3/1083 boneelem=0/220.6/585 pairedskin=0/0.0/0 pairednoskin=0/260.6/770 particles=0/0.1/2 lockfail=0/0.0/0 fxregs=0/111389.5/241278 mainms=22.40/38.02/350.82 renderms=0.00/2.43/5.08 fxms=0.00/0.72/1.54 fxconstms=0.00/0.27/0.96 movems=20.10/35.82/346.47 submitms=1.28/2.20/4.43 scenems=1.26/2.19/4.41 entms=1.23/2.16/4.38 cshadms=0.13/0.21/0.45 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.35/0.63/3.24 waitms=0.00/0.47/3.17 ctxms=0.03/0.04/0.14 gbassignms=0.08/0.20/2.75 gbwritems=0.06/0.13/0.37 gbsortms=0.00/0.09/0.25 gbsnapms=0.12/0.24/0.56
+22:03:43 - RENDER STATS frames=300 draw=0/1063.5/3427 earlyz=0/0.0/0 instdraw=0/203.1/743 inst=0/283.2/902 tris=0/375177.2/1308124 meshes=498/1141.4/1837 batched=57/116.5/152 enttested=2058/2065.4/2073 entvisible=160/256.1/398 cpuskin=0/0.0/0 gpuskin=0/438.7/1471 shaders=0/29.4/31 charshadow=33/55.0/67 shadowrender=0/4.3/28 shadowdefer=0/0.0/0 bonearray=0/300.3/995 boneelem=0/138.6/476 pairedskin=0/0.0/0 pairednoskin=0/158.9/516 particles=0/0.2/2 lockfail=0/0.0/0 fxregs=0/70796.0/229114 mainms=19.01/35.43/342.09 renderms=0.00/1.74/5.04 fxms=0.00/0.57/1.38 fxconstms=0.00/0.19/0.98 movems=17.73/33.96/340.87 submitms=0.88/1.47/2.28 scenems=0.87/1.46/2.26 entms=0.83/1.43/2.23 cshadms=0.13/0.20/0.36 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.27/0.44/0.83 waitms=0.00/0.30/0.74 ctxms=0.03/0.06/0.24 gbassignms=0.04/0.10/0.29 gbwritems=0.06/0.10/0.30 gbsortms=0.00/0.05/0.18 gbsnapms=0.08/0.16/0.34
+22:03:54 - RENDER STATS frames=242 draw=0/3711.7/9058 earlyz=0/0.0/0 instdraw=0/702.3/1803 inst=0/1086.1/2804 tris=0/1043839.8/1752385 meshes=903/4105.3/10085 batched=99/318.8/662 enttested=2058/2066.5/2072 entvisible=207/878.1/1694 cpuskin=0/0.0/0 gpuskin=0/1741.4/4046 shaders=0/30.2/32 charshadow=49/68.9/169 shadowrender=0/3.9/13 shadowdefer=0/0.0/0 bonearray=0/1168.1/2534 boneelem=0/573.2/1512 pairedskin=0/0.0/0 pairednoskin=0/662.7/1730 particles=0/1.5/2 lockfail=0/0.0/0 fxregs=0/264803.7/611886 mainms=24.42/42.83/352.55 renderms=0.00/5.32/33.72 fxms=0.00/1.31/3.57 fxconstms=0.00/0.60/1.78 movems=22.63/38.24/344.01 submitms=1.13/4.59/10.39 scenems=1.12/4.58/10.38 entms=1.09/4.54/10.34 cshadms=0.14/0.22/0.73 partms=0.00/0.00/0.01 reflms=0.00/0.00/0.00 rlockms=0.35/1.45/25.33 waitms=0.00/1.24/24.81 ctxms=0.03/0.07/0.28 gbassignms=0.07/0.67/20.07 gbwritems=0.06/0.18/3.76 gbsortms=0.00/0.26/1.28 gbsnapms=0.12/0.52/1.55
+22:04:04 - RENDER STATS frames=300 draw=0/927.8/3164 earlyz=0/0.0/0 instdraw=0/172.6/609 inst=0/254.7/873 tris=0/317908.4/1192367 meshes=360/996.6/3394 batched=59/139.3/330 enttested=2040/2049.4/2060 entvisible=104/238.7/928 cpuskin=0/0.0/0 gpuskin=0/403.6/1610 shaders=0/29.9/31 charshadow=22/53.7/66 shadowrender=0/1.8/7 shadowdefer=0/0.0/0 bonearray=0/277.9/1154 boneelem=0/125.7/456 pairedskin=0/0.0/0 pairednoskin=0/151.6/530 particles=0/0.1/2 lockfail=0/0.0/0 fxregs=0/64038.4/240284 mainms=19.74/36.43/341.84 renderms=0.00/1.59/4.53 fxms=0.00/0.54/1.46 fxconstms=0.00/0.17/0.62 movems=18.51/35.06/337.17 submitms=0.64/1.38/4.77 scenems=0.62/1.36/4.76 entms=0.60/1.33/4.72 cshadms=0.08/0.19/0.35 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.22/0.41/1.42 waitms=0.00/0.33/1.44 ctxms=0.04/0.06/0.13 gbassignms=0.03/0.10/0.72 gbwritems=0.05/0.09/0.22 gbsortms=0.00/0.05/0.25 gbsnapms=0.05/0.14/0.50
+22:04:15 - RENDER STATS frames=247 draw=0/3742.3/8482 earlyz=0/0.0/0 instdraw=0/646.3/1524 inst=0/1143.7/2756 tris=0/872795.0/1653179 meshes=339/4272.3/9714 batched=47/378.6/792 enttested=2026/2035.5/2043 entvisible=95/805.6/1662 cpuskin=0/0.0/0 gpuskin=0/1745.8/3960 shaders=0/29.9/32 charshadow=36/68.4/253 shadowrender=0/2.8/9 shadowdefer=0/0.0/0 bonearray=0/1126.4/2480 boneelem=0/619.4/1480 pairedskin=0/0.0/0 pairednoskin=0/710.4/1704 particles=0/0.0/2 lockfail=0/0.0/0 fxregs=0/264838.4/595756 mainms=19.99/42.25/362.02 renderms=0.00/5.41/26.29 fxms=0.00/1.32/3.24 fxconstms=0.00/0.61/1.61 movems=19.35/37.83/354.30 submitms=0.55/4.42/10.66 scenems=0.54/4.41/10.64 entms=0.51/4.37/10.61 cshadms=0.11/0.24/0.86 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.20/1.48/17.44 waitms=0.00/1.40/17.18 ctxms=0.04/0.06/0.13 gbassignms=0.03/0.73/13.93 gbwritems=0.05/0.17/1.88 gbsortms=0.00/0.28/0.80 gbsnapms=0.05/0.50/1.53
+22:04:26 - RENDER STATS frames=208 draw=7397/7542.0/7783 earlyz=0/0.0/0 instdraw=1325/1356.1/1392 inst=2305/2364.4/2464 tris=1444631/1477301.4/1551284 meshes=8352/8552.4/8896 batched=605/632.4/667 enttested=2013/2020.9/2028 entvisible=1440/1458.9/1485 cpuskin=0/0.0/0 gpuskin=3389/3449.5/3532 shaders=29/31.7/32 charshadow=80/92.7/101 shadowrender=0/2.4/9 shadowdefer=0/0.0/0 bonearray=2129/2164.3/2200 boneelem=1254/1285.2/1338 pairedskin=0/0.0/0 pairednoskin=1436/1470.1/1528 particles=0/0.0/2 lockfail=0/0.0/0 fxregs=510927/520672.9/534492 mainms=40.66/49.29/376.67 renderms=9.27/10.11/12.65 fxms=2.13/2.34/3.17 fxconstms=1.01/1.20/2.25 movems=32.84/41.27/367.95 submitms=7.67/8.02/10.52 scenems=7.66/8.00/10.51 entms=7.63/7.97/10.47 cshadms=0.24/0.30/0.43 partms=0.00/0.00/0.01 reflms=0.00/0.00/0.00 rlockms=2.32/2.61/3.31 waitms=2.27/2.62/3.34 ctxms=0.05/0.06/0.11 gbassignms=1.13/1.31/1.76 gbwritems=0.17/0.26/0.45 gbsortms=0.51/0.59/0.80 gbsnapms=0.84/0.96/1.43
+22:04:37 - RENDER STATS frames=208 draw=7427/7533.8/7748 earlyz=0/0.0/0 instdraw=1279/1301.1/1338 inst=2350/2381.8/2454 tris=1405570/1431349.1/1475871 meshes=8495/8613.4/8864 batched=607/614.7/621 enttested=1997/2005.5/2015 entvisible=1410/1422.4/1454 cpuskin=0/0.0/0 gpuskin=3378/3424.9/3523 shaders=28/31.5/32 charshadow=82/90.7/100 shadowrender=0/3.0/8 shadowdefer=0/0.0/0 bonearray=2100/2128.7/2189 boneelem=1278/1296.2/1334 pairedskin=0/0.0/0 pairednoskin=1460/1479.8/1524 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=510627/518203.1/533087 mainms=39.54/51.09/363.91 renderms=9.28/10.16/12.54 fxms=2.17/2.37/3.13 fxconstms=1.05/1.21/2.34 movems=31.69/43.19/356.05 submitms=7.54/7.90/9.57 scenems=7.53/7.89/9.56 entms=7.51/7.86/9.54 cshadms=0.23/0.29/0.39 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=2.31/2.61/3.41 waitms=2.33/2.62/3.43 ctxms=0.05/0.06/0.19 gbassignms=1.16/1.32/1.82 gbwritems=0.16/0.25/0.47 gbsortms=0.51/0.59/0.78 gbsnapms=0.85/0.96/1.30
+22:04:48 - RENDER STATS frames=207 draw=7489/7553.0/7626 earlyz=0/0.0/0 instdraw=1298/1310.4/1327 inst=2378/2394.0/2414 tris=1391922/1414711.3/1437759 meshes=8568/8636.8/8718 batched=608/614.8/619 enttested=1982/1991.4/1997 entvisible=1411/1418.5/1429 cpuskin=0/0.0/0 gpuskin=3409/3433.3/3462 shaders=30/31.9/32 charshadow=72/78.1/100 shadowrender=0/2.6/6 shadowdefer=0/0.0/0 bonearray=2115/2129.5/2148 boneelem=1294/1303.9/1318 pairedskin=0/0.0/0 pairednoskin=1482/1491.8/1506 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=515147/519333.7/524220 mainms=40.17/49.74/361.77 renderms=9.39/10.39/13.65 fxms=2.20/2.42/3.02 fxconstms=1.08/1.24/2.96 movems=32.16/41.78/353.89 submitms=7.55/7.96/9.66 scenems=7.54/7.95/9.65 entms=7.52/7.92/9.62 cshadms=0.21/0.26/0.36 partms=0.00/0.00/0.01 reflms=0.00/0.00/0.00 rlockms=2.40/2.69/3.49 waitms=2.36/2.70/3.52 ctxms=0.05/0.06/0.11 gbassignms=1.22/1.38/1.95 gbwritems=0.21/0.25/0.50 gbsortms=0.51/0.60/0.94 gbsnapms=0.84/0.98/1.63
+22:04:59 - RENDER STATS frames=208 draw=7537/7591.5/7661 earlyz=0/0.0/0 instdraw=1283/1302.8/1330 inst=2389/2411.7/2432 tris=1373916/1393088.7/1415738 meshes=8636/8700.3/8764 batched=609/616.5/621 enttested=1967/1974.6/1982 entvisible=1389/1408.4/1422 cpuskin=0/0.0/0 gpuskin=3405/3441.2/3472 shaders=30/31.9/32 charshadow=75/85.2/93 shadowrender=0/2.7/5 shadowdefer=0/0.0/0 bonearray=2101/2126.0/2146 boneelem=1304/1315.2/1326 pairedskin=0/0.0/0 pairednoskin=1490/1503.5/1516 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=515695/520939.1/525612 mainms=40.06/49.17/351.04 renderms=9.23/10.41/12.57 fxms=2.18/2.44/3.15 fxconstms=1.05/1.22/2.72 movems=32.21/41.25/343.43 submitms=7.52/7.92/9.33 scenems=7.51/7.91/9.32 entms=7.48/7.88/9.29 cshadms=0.22/0.28/0.48 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=2.37/2.67/3.40 waitms=2.36/2.68/3.42 ctxms=0.05/0.06/0.11 gbassignms=1.20/1.36/1.79 gbwritems=0.17/0.26/0.53 gbsortms=0.52/0.61/0.84 gbsnapms=0.83/0.97/1.32
+22:05:10 - RENDER STATS frames=209 draw=312/7673.1/8464 earlyz=0/0.0/0 instdraw=60/1334.7/1501 inst=80/2423.4/2693 tris=44081/1401790.1/1546015 meshes=1602/8766.0/9711 batched=162/602.6/654 enttested=1955/1963.2/1967 entvisible=448/1407.9/1564 cpuskin=0/0.0/0 gpuskin=89/3446.0/3818 shaders=18/31.8/32 charshadow=64/89.8/110 shadowrender=0/4.1/11 shadowdefer=0/0.0/0 bonearray=88/2129.7/2362 boneelem=0/1316.3/1466 pairedskin=0/0.0/0 pairednoskin=0/1512.1/1684 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=16194/522515.6/578483 mainms=29.94/50.64/350.58 renderms=2.06/10.54/13.38 fxms=0.21/2.43/3.12 fxconstms=0.05/1.24/3.22 movems=27.56/42.78/342.28 submitms=2.23/7.87/9.71 scenems=2.21/7.85/9.69 entms=2.19/7.83/9.65 cshadms=0.22/0.32/0.43 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.51/2.77/3.65 waitms=0.00/2.37/3.55 ctxms=0.04/0.06/0.13 gbassignms=0.13/1.41/1.97 gbwritems=0.08/0.27/0.64 gbsortms=0.00/0.60/1.36 gbsnapms=0.21/1.00/1.42
+22:05:21 - RENDER STATS frames=203 draw=7138/8264.4/9364 earlyz=0/0.0/0 instdraw=910/1762.1/2881 inst=1191/2546.5/3868 tris=1346682/1503644.0/1893868 meshes=8450/9045.4/9566 batched=534/593.2/642 enttested=1947/1958.9/1968 entvisible=1242/1356.7/1473 cpuskin=0/0.0/0 gpuskin=3216/3489.1/3737 shaders=21/31.9/32 charshadow=84/95.2/106 shadowrender=0/5.0/18 shadowdefer=0/0.0/0 bonearray=1940/2116.2/2283 boneelem=1276/1372.8/1454 pairedskin=0/0.0/0 pairednoskin=1468/1576.9/1668 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=489444/530383.8/567486 mainms=39.26/49.88/350.89 renderms=9.86/11.18/13.98 fxms=2.21/2.44/3.20 fxconstms=1.05/1.24/1.83 movems=31.75/42.01/343.43 submitms=7.17/7.87/9.14 scenems=7.15/7.85/9.12 entms=7.13/7.82/9.08 cshadms=0.22/0.29/0.43 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=2.59/3.18/6.22 waitms=0.00/2.83/6.16 ctxms=0.05/0.06/0.13 gbassignms=1.28/1.71/4.52 gbwritems=0.20/0.36/1.12 gbsortms=0.00/0.63/1.23 gbsnapms=0.87/1.02/1.51
+22:05:32 - RENDER STATS frames=238 draw=579/4724.7/8242 earlyz=0/0.0/0 instdraw=25/995.3/1914 inst=27/1353.6/2515 tris=494552/1326396.5/2083847 meshes=598/5070.2/8855 batched=57/315.9/548 enttested=1913/1933.2/1947 entvisible=321/863.0/1294 cpuskin=0/0.0/0 gpuskin=337/1982.7/3377 shaders=18/30.8/32 charshadow=43/71.3/144 shadowrender=0/9.7/53 shadowdefer=0/0.0/7 bonearray=319/1260.6/2043 boneelem=0/722.1/1340 pairedskin=0/0.0/0 pairednoskin=0/818.6/1528 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=51625/303820.9/515210 mainms=24.81/43.56/367.78 renderms=1.18/6.68/14.08 fxms=0.36/1.56/2.62 fxconstms=0.11/0.73/2.12 movems=22.71/38.55/365.02 submitms=1.51/5.01/8.61 scenems=1.50/4.99/8.60 entms=1.48/4.96/8.56 cshadms=0.13/0.23/0.40 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.26/1.92/6.64 waitms=0.00/1.72/6.46 ctxms=0.03/0.05/0.19 gbassignms=0.05/1.01/4.34 gbwritems=0.06/0.25/1.30 gbsortms=0.00/0.32/0.72 gbsnapms=0.10/0.59/1.19
+22:05:43 - RENDER STATS frames=285 draw=0/2242.5/8796 earlyz=0/0.0/0 instdraw=0/453.8/2107 inst=0/622.1/2696 tris=0/799878.5/2161021 meshes=249/2378.6/9397 batched=43/190.8/543 enttested=1899/1904.3/1916 entvisible=170/495.6/1334 cpuskin=0/0.0/0 gpuskin=0/974.8/3552 shaders=0/28.8/31 charshadow=46/70.5/123 shadowrender=0/5.3/33 shadowdefer=0/0.0/0 bonearray=0/660.9/2128 boneelem=0/313.9/1426 pairedskin=0/0.0/0 pairednoskin=0/363.2/1602 particles=0/0.1/2 lockfail=0/0.0/0 fxregs=0/149902.9/542946 mainms=18.54/37.99/354.11 renderms=0.00/3.40/21.52 fxms=0.00/0.88/2.97 fxconstms=0.00/0.36/1.39 movems=17.60/35.19/347.28 submitms=0.84/2.80/8.33 scenems=0.83/2.79/8.31 entms=0.81/2.77/8.29 cshadms=0.12/0.20/0.42 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.19/1.00/13.99 waitms=0.00/0.82/13.67 ctxms=0.03/0.06/0.18 gbassignms=0.02/0.45/10.68 gbwritems=0.04/0.16/2.27 gbsortms=0.00/0.13/1.00 gbsnapms=0.05/0.31/1.63
+22:05:54 - RENDER STATS frames=320 draw=0/865.4/3828 earlyz=0/0.0/0 instdraw=0/139.4/687 inst=0/221.5/1074 tris=0/396773.5/1445976 meshes=224/955.1/4215 batched=45/107.9/432 enttested=1884/1891.2/1899 entvisible=136/273.8/747 cpuskin=0/0.0/0 gpuskin=0/418.8/1605 shaders=0/27.6/32 charshadow=14/54.9/373 shadowrender=0/2.0/8 shadowdefer=0/0.0/0 bonearray=0/310.1/1149 boneelem=0/108.7/562 pairedskin=0/0.0/0 pairednoskin=0/126.9/662 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=0/66043.9/247102 mainms=18.02/33.21/337.46 renderms=0.00/1.58/12.14 fxms=0.00/0.52/1.72 fxconstms=0.00/0.17/0.68 movems=17.22/31.71/336.32 submitms=0.77/1.50/4.65 scenems=0.76/1.49/4.64 entms=0.73/1.46/4.62 cshadms=0.05/0.17/0.84 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.18/0.42/8.63 waitms=0.00/0.28/8.37 ctxms=0.03/0.05/0.17 gbassignms=0.02/0.12/6.78 gbwritems=0.04/0.08/1.25 gbsortms=0.00/0.04/0.26 gbsnapms=0.05/0.15/0.53
+22:06:04 - RENDER STATS frames=285 draw=0/5067.4/8623 earlyz=0/0.0/0 instdraw=0/1056.4/1964 inst=0/1533.8/2632 tris=0/1115656.4/2363371 meshes=77/5532.8/9406 batched=0/353.2/634 enttested=0/1264.9/1887 entvisible=0/837.4/1432 cpuskin=0/0.0/0 gpuskin=0/2120.6/3641 shaders=0/22.2/32 charshadow=0/60.8/173 shadowrender=0/6.4/53 shadowdefer=0/0.0/0 bonearray=0/1293.4/2214 boneelem=0/827.3/1438 pairedskin=0/0.0/0 pairednoskin=0/944.0/1658 particles=0/0.4/2 lockfail=0/0.0/0 fxregs=0/323627.1/552225 mainms=0.06/31.96/347.12 renderms=0.13/7.49/24.30 fxms=0.00/1.55/3.15 fxconstms=0.00/0.77/1.64 movems=0.04/27.15/340.04 submitms=0.01/4.81/9.62 scenems=0.00/4.79/9.60 entms=0.00/4.78/9.57 cshadms=0.00/0.17/0.53 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.05/2.40/16.30 waitms=0.00/2.29/16.38 ctxms=0.00/0.04/0.17 gbassignms=0.01/1.38/7.31 gbwritems=0.01/0.30/3.34 gbsortms=0.00/0.38/0.86 gbsnapms=0.01/0.62/1.61
+22:06:14 - RENDER STATS frames=905 draw=97/98.3/101 earlyz=0/0.0/0 instdraw=0/0.0/0 inst=0/0.0/0 tris=1476/1520.1/1606 meshes=97/98.3/101 batched=0/0.0/0 enttested=0/0.0/0 entvisible=0/0.0/0 cpuskin=0/0.0/0 gpuskin=0/0.0/0 shaders=3/3.3/4 charshadow=0/0.0/0 shadowrender=0/0.0/0 shadowdefer=0/0.0/0 bonearray=0/0.0/0 boneelem=0/0.0/0 pairedskin=0/0.0/0 pairednoskin=0/0.0/0 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=1263/1292.2/1350 mainms=0.03/0.08/0.41 renderms=0.14/0.32/0.50 fxms=0.03/0.04/0.09 fxconstms=0.01/0.02/0.13 movems=0.02/0.06/0.37 submitms=0.01/0.02/0.06 scenems=0.00/0.00/0.00 entms=0.00/0.00/0.00 cshadms=0.00/0.00/0.00 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.07/0.22/0.37 waitms=0.00/0.23/0.38 ctxms=0.00/0.00/0.01 gbassignms=0.01/0.01/0.04 gbwritems=0.03/0.17/0.31 gbsortms=0.00/0.00/0.03 gbsnapms=0.02/0.03/0.15
+22:06:25 - RENDER STATS frames=905 draw=97/97.0/97 earlyz=0/0.0/0 instdraw=0/0.0/0 inst=0/0.0/0 tris=1476/1476.0/1476 meshes=97/97.0/97 batched=0/0.0/0 enttested=0/0.0/0 entvisible=0/0.0/0 cpuskin=0/0.0/0 gpuskin=0/0.0/0 shaders=3/3.0/3 charshadow=0/0.0/0 shadowrender=0/0.0/0 shadowdefer=0/0.0/0 bonearray=0/0.0/0 boneelem=0/0.0/0 pairedskin=0/0.0/0 pairednoskin=0/0.0/0 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=1263/1263.0/1263 mainms=0.03/0.08/0.37 renderms=0.14/0.33/0.53 fxms=0.03/0.03/0.09 fxconstms=0.01/0.02/0.09 movems=0.02/0.06/0.35 submitms=0.01/0.02/0.06 scenems=0.00/0.00/0.00 entms=0.00/0.00/0.00 cshadms=0.00/0.00/0.00 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.06/0.22/0.40 waitms=0.00/0.24/0.42 ctxms=0.00/0.00/0.00 gbassignms=0.01/0.01/0.07 gbwritems=0.03/0.17/0.26 gbsortms=0.00/0.00/0.05 gbsnapms=0.02/0.03/0.17
+22:06:35 - RENDER STATS frames=906 draw=97/97.0/97 earlyz=0/0.0/0 instdraw=0/0.0/0 inst=0/0.0/0 tris=1476/1476.0/1476 meshes=97/97.0/97 batched=0/0.0/0 enttested=0/0.0/0 entvisible=0/0.0/0 cpuskin=0/0.0/0 gpuskin=0/0.0/0 shaders=3/3.0/3 charshadow=0/0.0/0 shadowrender=0/0.0/0 shadowdefer=0/0.0/0 bonearray=0/0.0/0 boneelem=0/0.0/0 pairedskin=0/0.0/0 pairednoskin=0/0.0/0 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=1263/1263.0/1263 mainms=0.03/0.08/0.30 renderms=0.14/0.33/0.63 fxms=0.03/0.03/0.09 fxconstms=0.01/0.01/0.08 movems=0.02/0.06/0.28 submitms=0.01/0.02/0.08 scenems=0.00/0.00/0.00 entms=0.00/0.00/0.00 cshadms=0.00/0.00/0.00 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.07/0.23/0.53 waitms=0.00/0.24/0.55 ctxms=0.00/0.00/0.00 gbassignms=0.01/0.01/0.04 gbwritems=0.03/0.18/0.32 gbsortms=0.00/0.00/0.04 gbsnapms=0.02/0.03/0.47
+22:06:45 - RENDER STATS frames=907 draw=97/97.0/97 earlyz=0/0.0/0 instdraw=0/0.0/0 inst=0/0.0/0 tris=1476/1476.0/1476 meshes=97/97.0/97 batched=0/0.0/0 enttested=0/0.0/0 entvisible=0/0.0/0 cpuskin=0/0.0/0 gpuskin=0/0.0/0 shaders=3/3.0/3 charshadow=0/0.0/0 shadowrender=0/0.0/0 shadowdefer=0/0.0/0 bonearray=0/0.0/0 boneelem=0/0.0/0 pairedskin=0/0.0/0 pairednoskin=0/0.0/0 particles=0/0.0/0 lockfail=0/0.0/0 fxregs=1263/1263.0/1263 mainms=0.03/0.08/0.28 renderms=0.14/0.33/0.52 fxms=0.03/0.03/0.14 fxconstms=0.01/0.02/0.23 movems=0.02/0.06/0.25 submitms=0.01/0.02/0.08 scenems=0.00/0.00/0.00 entms=0.00/0.00/0.00 cshadms=0.00/0.00/0.00 partms=0.00/0.00/0.00 reflms=0.00/0.00/0.00 rlockms=0.07/0.22/0.40 waitms=0.00/0.24/0.41 ctxms=0.00/0.00/0.01 gbassignms=0.01/0.01/0.14 gbwritems=0.03/0.17/0.33 gbsortms=0.00/0.00/0.13 gbsnapms=0.02/0.03/0.14
+22:06:51 - Exiting...
+22:06:51 - Saving configuration...
+22:06:51 - Exiting game at frame 19626...
+22:06:51 - Exiting sound manager...
+22:06:51 - Exiting network manager...
+22:06:51 - Deleting game...
+22:06:51 - Deleting mission...
+22:06:51 - Deleting resources...
+22:06:51 - Deleting font...
+22:06:51 - Deleting game windows...
+22:06:51 - Exiting sound manager...
+22:06:51 - Exiting physics manager...
+22:06:51 - Dumping resource usage information...
+22:06:51 - Ondemand textures: 0
+22:06:51 - Render target textures: 941/942
+22:06:51 - Render target materials: 9/935
+22:06:51 - Render target stats:
+22:06:51 - A8R8G8B8 (10/0): 57 MB
+22:06:51 - A8 (927/0): 57 MB
+22:06:51 - D16 (2/0): 32 MB
+22:06:51 - R16F (2/0): 40 MB
+22:06:51 - Render target total memory usage: 187 MB
+22:06:51 - Exiting graphics manager...
+22:06:51 - Releasing graphics device...
+22:06:51 - Releasing graphics system...
+22:06:51 - Closing log file...

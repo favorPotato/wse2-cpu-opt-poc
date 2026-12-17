@@ -27,16 +27,16 @@ Both PDBs contain **full private type information (UDTs, field offsets, member s
 | 4 | `RenderPasses` | `opt_render_passes.{hpp,cpp}` | **KEEP (PARTIAL)** | **Medium** | **DROP `HookSkeletonRender`**: K700 natively added empty-bone skipping (`rglSkeleton::m_meshBoneNos` + `updateMeshBoneNos`), per-skeleton `m_skinningPalette` with 64-bit active-bone bitmask, and changed `rglSkeleton::skinMesh` from 2 args to 4 args (`+883` B in `render`, `+206` B in `skinMesh`). **KEEP** the other 4 hooks (`transformToParent`, IAT `D3DXMatrixMultiply`, `rglBone::render`, `rglEntity::renderPreciseShadow` — all `+0` B unchanged). Watch `rglRenderContext::m_camera` (`+0x90 -> +0x98`). |
 | 5 | `DxThreadOptimize` | `opt_dxthread.{hpp,cpp}` | **KEEP (SIMPLIFY)** | **Medium** | K700 factored mesh sorting out of `g_renderThreadCS` into `rglRenderer::sortRenderMeshes` (`0x2fd480`), letting us **delete `g_deferSortsToPhase2`**. However, `sortRenderMeshes` still calls O(N log N) `std::_Sort`, `prepareGraphicsBuffers` still runs serial `rglRenderMesh::setMesh` under `g_renderThreadCS`, and `getMeshWorldMatrix` is unchanged (`+3` B). Multiple struct shifts (`rglRenderer`, `rglRenderContext`, `rglRenderMesh`, `rglMesh`). |
 | 6 | `FastCapsuleCollision` | `opt_phys_ground.cpp` | **KEEP** | **Low** | `rglCheckCapsuleCapsuleIntersection` (`457 -> 457` B), `rglCheckCapsuleSphereIntersection` (`842 -> 842` B), `rglCheckIntersection` (`1741 -> 1741` B), `rglDynamicCapsule` (`0xa0`), `rglBodyPart` (`0x58`) are 100% unchanged. Pure 2-RVA update. |
-| 7 | `DbvtOptimize` | `opt_dbvt.cpp` | **KEEP** | **Low** | `rglPhysicsManager::createWorld` still builds `btAxisSweep3` with `btDbvtBroadphase` + `btNullPairCache` raycast accelerator. `btAxisSweep3Internal::setAabb` and `btDbvtBroadphase::setAabb` are 100% identical (still run dead `collideTTpersistentStack` against `btNullPairCache`, still called single-threaded per agent every frame via `updateBroadphaseAabb` and `updateAabbs`). Pure 8-RVA/vtable update. |
+| 7 | `DbvtOptimize` | `opt_dbvt.cpp` | **KEEP (FIXED)** | **Low** | `rglPhysicsManager::createWorld` still builds `btAxisSweep3` with `btDbvtBroadphase` + `btNullPairCache` raycast accelerator. **Correction (2026-12-17, reported by K700):** `btAxisSweep3Internal` already sets `m_deferedcollide (+0xdd) = 1` at construction, so vanilla does *not* run `collideTTpersistentStack` against `btNullPairCache`; our original OFF-arm wrote `+0xdd = 0` erroneously. Fixed in `src/opt_dbvt.cpp` — remaining valid win is unchanged-AABB skip in SAP & fat-AABB containment skip in DBVT. |
 | 8 | `ParallelSceneFrameMove` | `opt_scene_framemove.cpp` | **KEEP** | **Low** | `rglScene::frameMove` (`839 -> 839` B), `rglParticleSystem::frameMove` (`2527 -> 2527` B), and all entity/particle helpers are `+0` B unchanged. **Critical struct traps**: `rglSkeleton` fields shifted `+0x28` (`0x70->0x98`, `0x8c->0xb4`, `0x90->0xb8`, `0xd0->0xf8`), and `rglAsyncTaskPool` added `m_tasksUnreleased@+0x7c` (shifting `+0x7c..+0x84` by `+4`). |
-| 9 | `TriggerCache` | `opt_trigger_cache.cpp` | **KEEP (re-ablate)** | **Low** | K700 removed `floorf()` from `mbTriggerManager::hasTrigger` (`147 -> 82` B), replacing it with `eventNo +- 0.5f` float range checks. However, it is **still an O(N) linear scan with 256-byte (`0x100`) stride** over all triggers. Zero struct changes; 5-RVA update. Re-verify marginal win with F10 ablation. |
+| 9 | `TriggerCache` | `opt_trigger_cache.cpp` | **KEEP (POC ref)** | **Low** | K700 removed `floorf()` from `mbTriggerManager::hasTrigger` (`147 -> 82` B), replacing it with `eventNo +- 0.5f` float range checks. **Wave 4 finding:** shrinking to 82 B allowed MSVC to inline 4 of 5 call sites (`hits=0` on DLL hook in v1.1.5.8); a source-level bitmask would still optimize all 5 sites. |
 | 10 | `FlatBytecodeVM` | `opt_script_vm.cpp` | **KEEP** | **Low** | `mbStatement::execute` (`126056 -> 126056` B) and all 8 `mbStatementBlock::*` functions are **+0 B identical**. `mbStatement::executeWSE` grew `+820` B only for new bone-rotation/view-kick/anticheat opcodes (none inlined by our VM). All VM/game structs unchanged except `MbAgent::kStride` (`0x9620 -> 0x9640`). |
-| 11 | `ParallelAiPrepass` & `ParallelRangedTarget` | `opt_parallel_ai.cpp` | **KEEP** | **Low** | K700 optimized `mbAgent::aiGetRangedTargetStatus` (`1627 -> 1749` B) by hoisting `powf(v, 1.9f)` & `v*v`, inlining `mbComputeAimingDir`, and deferring `getAgentRelation` after the risk check. **Exact same math**, still single-threaded, still calls `canSeeAgent` raycasts serially, and still scans all 1,000+ agents at 38.4 KB stride (`0x9640`). `aiFindRangedTargetAgentNo`, `canSeeAgent`, `aiUpdateTrackedAgents`, `mbAgent::frameMove` are all `+0` B unchanged. |
+| 11 | `ParallelAiPrepass` & `ParallelRangedTarget` | `opt_parallel_ai.cpp` | **REMOVED (Wave 4)** | N/A | K700 optimized `mbAgent::aiGetRangedTargetStatus` (`1627 -> 1749` B) by hoisting `powf(v, 1.9f)` & `v*v`, inlining `mbComputeAimingDir`, and deferring `getAgentRelation` after the risk check. In live Wave 4 v1.1.5.8 PoP F10 benchmarks, `ParallelAiPrepass` regressed **`-2.74 ms` (0/3 positive)** (`canSee` hit rate `0.9%`); because `ParallelRangedTarget` (`-0.58 ms` Native, `+0.90 ms` PoP) depended directly on `ParallelAiPrepass`'s `mbAgent::frameMove` worker pass, both were removed from `src/`. |
 | 12 | `AgentSimOptimize` | `opt_agent_sim.cpp` | **KEEP** | **Low** | `updateAgentStatuses` (`+0` B), `aiFindBestFilteredAgentNo` (`+0` B), `aiUpdateBehavior` (`14294 -> 14294` B, exact mid-function loop at `+0xae0`/`+0xcbc` unchanged except `0x9640` stride). **Critical trap**: `HookUpdateWalkingEffects` reads `rglSkeleton::m_channels`, which shifted **`0x58 -> 0x80`** (`+0x28`). |
 | 13 | `AgentStateTracker` | `opt_agent_rel.cpp` | **KEEP** | **Low** | Internal state/relation epoch foundation for AI & AgentSim. All 28 hooked methods have identical signatures; `executeWSE`'s new opcodes do not mutate team/mount/relation/status. Update RVAs + `MbAgent::kStride` (`0x9640`). |
 | 14 | `AblationProfiler` | `opt_ablation.{hpp,cpp}` | **KEEP** | **Low** | Remove dropped modules from active table. **Critical traps**: `g_windowManager_ready` (`rglWindowManager::m_displayMessages`) shifted **`+0x150` bytes** (`+0xec63 -> +0xedb3` -> RVA `0x6703e3`) due to 42 embedded `rglMesh` members growing `+8` B each; `rglString::rglString(const char*)` is the 111-byte overload at `0x32ad30`. |
 
-**Summary Count:** **3 DROP**, **2 KEEP (PARTIAL/SIMPLIFIED)**, **9 KEEP (FULL)** -> **11 retained modules** (9 active performance modules + `AgentStateTracker` + `AblationProfiler`).
+**Summary Count (Post-Wave 4):** **3 DROP (superseded natively)**, **1 REMOVED in Wave 4 (`opt_parallel_ai.cpp`: `ParallelAiPrepass` & `ParallelRangedTarget`)**, **2 KEEP (PARTIAL/SIMPLIFIED)**, **8 KEEP (FULL)** -> **10 retained modules** (8 active performance modules + `AgentStateTracker` + `AblationProfiler`).
 
 ---
 
@@ -110,7 +110,7 @@ Both PDBs contain **full private type information (UDTs, field offsets, member s
   - **Other 4 hooks — STILL HIGH VALUE & UNCHANGED:**
     1. `rglTransform::transformToParent` (`0x2cd2d0`, `845 -> 845` B): still scalar stack-spilling function; keep frameless SSE2 `FastTransformToParent`.
     2. `d3dx9_43.dll!D3DXMatrixMultiply` (IAT `0x516bf0`, still imported from `d3dx9_43.dll`): keep frameless SSE2 `FastD3DXMatrixMultiply`.
-    3. `rglBone::render` (`0x260b30`, `449 -> 449` B): still computes `transformToParent` eagerly before checking meshes; keep lazy `HookBoneRender`.
+    3. `rglBone::render` (`0x260b30`, `449 -> 449` B): **Wave 4 correction:** WSE2 v1.1.5.8 already skips empty bones before `rglBone::render` (`emptyBonesSkipped=0` confirmed across 19.4M Native / 16.9M PoP bone renders in Wave 4 logs).
     4. `rglEntity::renderPreciseShadow` (`0x2abb90`, `1028 -> 1028` B): disassembly confirms it **still** calls `rglCamera::computePlanes` 3 times (2 dead) and **still** does double `contains` + `operator[]` rider map lookup!
 - **Critical Traps:**
   - `rglRenderContext::m_camera` shifted **`+0x90 -> +0x98`** (`+8` B)! Update all `ctx + 0x90` camera accesses in `HookRenderPreciseShadow`.
@@ -142,12 +142,11 @@ Both PDBs contain **full private type information (UDTs, field offsets, member s
 - **1.1.5.8 Evidence:** `rglCheckCapsuleCapsuleIntersection` (`0x274ac0`, `457 -> 457` B), `rglCheckCapsuleSphereIntersection` (`0x274e10`, `842 -> 842` B), and `rglCheckIntersection` (`0x273640`, `1741 -> 1741` B) are byte-for-byte size-identical; `rglBodyPart` (`0x58`) and `rglDynamicCapsule` (`0xa0`) are unchanged.
 - **Porting:** Update 2 RVAs.
 
-### 4.7 `DbvtOptimize` (`opt_dbvt.cpp`) — **KEEP, Low Effort**
-- **1.1.5.8 Evidence:**
+### 4.7 `DbvtOptimize` (`opt_dbvt.cpp`) — **KEEP (Bug Fixed 2026-12-17), Low Effort**
+- **1.1.5.8 Evidence & Correction:**
   - `rglPhysicsManager::createWorld` (`0x2e41e0`) still instantiates `btAxisSweep3` (`0x46a0a0`) with `btDbvtBroadphase` + `btNullPairCache`.
-  - Disassembly of `btAxisSweep3Internal<unsigned short>::setAabb` (`0x46b070`) and `btDbvtBroadphase::setAabb` (`0x486970`) confirms 100% identical structure, offsets (`[sap+0xa0]`, `[proxy+0x50]`, `[dbvtProxy+0x20/+0x30/+0x40/+0x58]`, `[dbvtBp+0xa0/+0xdd/+0xde]`), and dead `collideTTpersistentStack` calls against `btNullPairCache`.
-  - `mbAgent::updateMovement` (`0x053042`) calls `rglCharacterController::updateBroadphaseAabb` (`0x265fd0`) -> `broadphase->setAabb` on every agent every frame on the main thread; `btDiscreteDynamicsWorldMt` (`iNumPhysicsThreads`) only parallelizes `createPredictiveContacts`, `integrateTransforms`, `solveConstraints`, and narrowphase dispatch, keeping `updateAabbs` and `setAabb` single-threaded.
-- **Porting:** Update 5 function RVAs + 3 vtable RVAs (`btAxisSweep3` `0x51ff90`, `btDbvtBroadphase` `0x521640`, `btNullPairCache` `0x51fef0`).
+  - **Correction (reported by K700):** `btAxisSweep3Internal` already initializes `m_deferedcollide (+0xdd) = 1` on `m_raycastAccelerator` at construction, so vanilla does **not** run `collideTTpersistentStack` against `btNullPairCache`. Our initial POC mistakenly cleared `+0xdd = 0` on the ablation OFF-arm and hooked `createProxy`; both were removed from `src/opt_dbvt.cpp` so `+0xdd` is preserved untouched.
+  - `mbAgent::updateMovement` (`0x053042`) calls `rglCharacterController::updateBroadphaseAabb` (`0x265fd0`) -> `broadphase->setAabb` on every agent every frame on the main thread; `btDiscreteDynamicsWorldMt` (`iNumPhysicsThreads`) keeps `updateAabbs` and `setAabb` single-threaded. Unchanged-AABB skip in SAP and fat-AABB containment skip in DBVT (`containedSkip=94.6%` Native / `88.4%` PoP) remain valid.
 
 ### 4.8 `ParallelSceneFrameMove` (`opt_scene_framemove.cpp`) — **KEEP, Low Effort**
 - **1.1.5.8 Evidence:**
@@ -158,11 +157,10 @@ Both PDBs contain **full private type information (UDTs, field offsets, member s
   - Update `RglAsyncTaskPool` in `common.hpp` (`m_tasksUnreleased @ +0x7c`, `m_tasksStarted @ +0x80`, `m_tasksCompleted @ +0x84`, `m_inBatch @ +0x88`, size `0x90`), and zero `taskPool->m_tasksUnreleased = 0` in `HookSceneFrameMove`.
   - Update the 4 `rglSkeleton` offsets in `opt_scene_framemove.cpp:667-670`: `0x70 -> 0x98`, `0x8c -> 0xb4`, `0x90 -> 0xb8`, `0xd0 -> 0xf8`.
 
-### 4.9 `TriggerCache` (`opt_trigger_cache.cpp`) — **KEEP (Re-verify via F10 Ablation), Low Effort**
+### 4.9 `TriggerCache` (`opt_trigger_cache.cpp`) — **Wave 4 Finding: 4/5 Call Sites Inlined by MSVC**
 - **1.1.5.8 Evidence:**
-  - Disassembly of `mbTriggerManager::hasTrigger` (`0x24cfd0`, `147 -> 82` B): K700 removed the per-trigger `floorf()` call and now compares `eventNo - 0.5f < f && f <= eventNo + 0.5f` (identical rounding semantics to our `PopulateEntry`), **but still linearly scans `m_triggers` at `0x100` (256-byte) stride**.
-  - All 4 invalidation hooks (`readStream`, `addTrigger`, `removeTrigger`, `~mbMissionTemplate`) and structs (`mbTriggerManager`, `mbTrigger`, `mbMissionTemplate`) are `+0` B unchanged.
-- **Porting:** Update 5 RVAs. Worth keeping (trivial port, O(1) vs O(N) 256B-stride scan), then confirm marginal gain via F10 ablation.
+  - Disassembly of `mbTriggerManager::hasTrigger` (`0x24cfd0`, `147 -> 82` B): K700 removed the per-trigger `floorf()` call and now compares `eventNo - 0.5f < f && f <= eventNo + 0.5f`.
+  - **Wave 4 Live Confirmation:** Because removing `floorf()` shrank `hasTrigger` to 82 B, MSVC inlined 4 of its 5 call sites into callers, resulting in `TriggerCache stats: hits=0 misses=0` on the DLL hook in both Native and PoP v1.1.5.8 logs. A source-level bitmask inside WSE2 itself would still optimize all 5 call sites.
 
 ### 4.10 `FlatBytecodeVM` (`opt_script_vm.cpp`) — **KEEP, Low Effort**
 - **1.1.5.8 Evidence:**
@@ -176,16 +174,10 @@ Both PDBs contain **full private type information (UDTs, field offsets, member s
     - `rglRand(int)` (45-byte overload): check second overload next to `0x34c680` (`0x34c6a0`).
 - **Porting:** Update RVAs + `MbAgent::kStride = 0x9640` in `common.hpp`.
 
-### 4.11 `ParallelAiPrepass` & `ParallelRangedTarget` (`opt_parallel_ai.cpp`) — **KEEP, Low Effort**
-- **1.1.5.8 Evidence (Specific Verification of K700's Ranged Ally-in-Line-of-Fire Optimization):**
-  - `mbAgent::aiUpdateTrackedAgents` (`0x040550`, `588 -> 588` B), `mbAgent::canSeeAgent` (`0x061200`, `1060 -> 1060` B), `mbAgent::aiFindRangedTargetAgentNo` (`0x040d30`, `1572 -> 1572` B), and `mbAgent::frameMove` (`0x02a330`, `4008 -> 4008` B) are all **+0 B unchanged**.
-  - `mbAgent::aiUpdateAction` (`+61` B) only added `rglConfig::BattleAi::bLookAtHead` -> `mbAgent::getHeadLookHeight` calls; ranged targeting call flow is unchanged.
-  - Disassembly of `mbAgent::aiGetRangedTargetStatus` (`0x0417c0`, `1627 -> 1749` B, `+122` B) reveals **exactly** what K700 changed:
-    1. Hoisted `powf(missileSpeed, 1.9f)` (`0x140041b01`) and `missileSpeed * missileSpeed` (`0x140041b0d`) out of the ally loop and inlined `mbComputeAimingDir` algebraically (removing per-ally `rglVector4::normalize` and `mbComputeAimingDir` calls).
-    2. Deferred `mbMission::getAgentRelation` (`0x140041db7`) until **after** the dot-product / cone-risk check passes.
-    3. **Mathematical parity:** The exact formula, constants, and risk threshold are **unchanged** — no new logic needs to be added to our kernel!
-    4. **Why our module STILL adds huge value:** K700's version is still **single-threaded**, still runs `mbAgent::canSeeAgent` (3D raycasts) serially on the main thread, and still scans every agent on the map at **`0x9640` (38.4 KB) stride**. Our multi-core prepass + L1d-resident SoA SSE2 cone + parallel `canSeeAgent` raycasts still dominates on battle scenes.
-- **Porting:** Update RVAs + `MbAgent::kStride = 0x9640`.
+### 4.11 `ParallelAiPrepass` & `ParallelRangedTarget` (`opt_parallel_ai.cpp`) — **REMOVED (Wave 4 Live Regression)**
+- **1.1.5.8 Evidence:**
+  - Disassembly of `mbAgent::aiGetRangedTargetStatus` (`0x0417c0`, `1627 -> 1749` B, `+122` B) showed K700 hoisted `powf(missileSpeed, 1.9f)` and `missileSpeed * missileSpeed`, inlined `mbComputeAimingDir`, and deferred `getAgentRelation` after the cone-risk check.
+  - **Wave 4 Live Result:** In 3× live PoP v1.1.5.8 F10 battles, `ParallelAiPrepass` measured a **`-2.74 ms` (0/3 positive) regression** (`canSee` hit rate only `0.9%`), and `ParallelRangedTarget` (`-0.58 ms` Native, `+0.90 ms` PoP) depended directly on `ParallelAiPrepass`'s `mbAgent::frameMove` worker prepass. Both were removed cleanly from `src/`.
 
 ### 4.12 `AgentSimOptimize` (`opt_agent_sim.cpp`) — **KEEP, Low Effort**
 - **1.1.5.8 Evidence:**

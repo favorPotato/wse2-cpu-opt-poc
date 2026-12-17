@@ -20,7 +20,6 @@ SRCS=(
     "$ROOT/src/worker_pool.cpp"
     "$ROOT/src/opt_agent_rel.cpp"
     "$ROOT/src/opt_script_vm.cpp"
-    "$ROOT/src/opt_parallel_ai.cpp"
     "$ROOT/src/opt_trigger_cache.cpp"
     "$ROOT/src/opt_dbvt.cpp"
     "$ROOT/src/opt_scene_framemove.cpp"

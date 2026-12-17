@@ -65,18 +65,8 @@ namespace rva {
     constexpr uintptr_t mbTriggerList_check             = 0x24cd20; // mbTriggerManager::execute
     constexpr uintptr_t mbStatement_executeWSE          = 0x1eb4c0;
 
-    // Aiming helper (used by ParallelAiPrepass ranged target precompute)
-    constexpr uintptr_t mbComputeAimingDir              = 0x256020;
-
-    // Script VM callee / ParallelAiPrepass fallback
+    // Script VM callee & item/PRNG globals
     constexpr uintptr_t mbStatement_execute             = 0x1cc850;
-
-    // Phase 2 Opt A: ParallelAiPrepass + Wave 1 Ranged Target
-    constexpr uintptr_t mbAgent_frameMove               = 0x02a330;
-    constexpr uintptr_t mbAgent_aiUpdateTrackedAgents   = 0x040550;
-    constexpr uintptr_t mbAgent_canSeeAgent             = 0x061200;
-    constexpr uintptr_t mbAgent_aiGetRangedTargetStatus = 0x0417c0;
-    constexpr uintptr_t mbAgent_aiFindRangedTargetAgentNo = 0x040d30;
     constexpr uintptr_t g_itemKinds                     = 0x638190;
     constexpr uintptr_t s_randSeed                      = 0x630d84;
 
@@ -290,9 +280,7 @@ struct Config {
     bool     enableLog               = true;
     bool     enableBenchmark         = true;
     int32_t  workerThreads           = 0;     // 0 = auto
-    // 10 active optimization switches for WSE2 v1.1.5.8
-    bool     parallelAiPrepass       = true;
-    bool     parallelRangedTarget    = true;
+    // 8 active optimization switches for WSE2 v1.1.5.8
     bool     flatBytecodeVM          = true;
     bool     triggerCache            = true;
     bool     dbvtOptimize            = true;

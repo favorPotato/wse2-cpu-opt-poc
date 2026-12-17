@@ -50,7 +50,7 @@ void BuildStandardBaselineAndInstalled(uint8_t outBaseline[kAblationIdCount],
 }
 
 void TestBaselineAndStandardDescriptorDefaults() {
-    TEST_CHECK(kRetainedAblationCount == 10);
+    TEST_CHECK(kRetainedAblationCount == 8);
     TEST_CHECK(kAblationIdCount == 25);
     TEST_CHECK(static_cast<size_t>(AblationId::AgentSimOptimize) == 24);
     TEST_CHECK(kNumPasses == 16);
@@ -73,14 +73,14 @@ void TestBaselineAndStandardDescriptorDefaults() {
 
     SlotDescriptor slots[kMaxAblationSlots]{};
     const int32_t numDescs = BuildStandardSlotDescriptors(installed, slots);
-    TEST_CHECK(numDescs == 11); // Slot 0 + 10 retained AblationId entries (WSE2 v1.1.5.8)
+    TEST_CHECK(numDescs == 9); // Slot 0 + 8 retained AblationId entries (WSE2 v1.1.5.8)
 
     auto engine = std::make_unique<AblationStateMachine>();
     SweepParams params{};
     engine->Configure(params, baseline, slots, numDescs);
-    TEST_CHECK(engine->TotalActiveSlots() == 11); // Slot 0 + 10 active modules
+    TEST_CHECK(engine->TotalActiveSlots() == 9); // Slot 0 + 8 active modules
 
-    std::printf("[PASS] 1. Baseline & 11-active-slot table verified (kNumPasses=16, 3 warmup + 7 measured, 10 retained modules + ALL_OPTIMIZATIONS_COMBINED).\n");
+    std::printf("[PASS] 1. Baseline & 9-active-slot table verified (kNumPasses=16, 3 warmup + 7 measured, 8 retained modules + ALL_OPTIMIZATIONS_COMBINED).\n");
 }
 
 void TestFull16PassShuffledScheduleAndExactFrameBudget() {
@@ -90,7 +90,7 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
 
     SlotDescriptor slots[kMaxAblationSlots]{};
     const int32_t numDescs = BuildStandardSlotDescriptors(installed, slots);
-    TEST_CHECK(numDescs == 11);
+    TEST_CHECK(numDescs == 9);
 
     const int32_t flatSlot   = FindSlotIndexForId(slots, numDescs, AblationId::FlatBytecodeVM);
     const int32_t simSlot    = FindSlotIndexForId(slots, numDescs, AblationId::AgentSimOptimize);
@@ -102,7 +102,7 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
     auto engine = std::make_unique<AblationStateMachine>();
     SweepParams params{}; // 0 settle, 3 warmup, 7 measured, 16 passes
     engine->Configure(params, baseline, slots, numDescs);
-    TEST_CHECK(engine->TotalActiveSlots() == 11);
+    TEST_CHECK(engine->TotalActiveSlots() == 9);
 
     std::vector<int32_t> expectedActiveSlots;
     for (int32_t i = 0; i < numDescs; ++i) {
@@ -110,7 +110,7 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
             expectedActiveSlots.push_back(i);
         }
     }
-    TEST_CHECK(static_cast<int32_t>(expectedActiveSlots.size()) == 11);
+    TEST_CHECK(static_cast<int32_t>(expectedActiveSlots.size()) == 9);
 
     constexpr uint64_t kSeed1 = 0x20261209CAFEBABEULL;
     constexpr uint64_t kSeed2 = 0x9E3779B97F4A7C15ULL;
@@ -132,7 +132,7 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
         TEST_CHECK(engC->ShuffleSeed() == kSeed2);
 
         std::vector<int32_t> orderA0, orderB0, orderC0;
-        for (int32_t pos = 0; pos < 13; ++pos) {
+        for (int32_t pos = 0; pos < numDescs; ++pos) {
             orderA0.push_back(engA->ScheduledSlotAt(0, pos));
             orderB0.push_back(engB->ScheduledSlotAt(0, pos));
             orderC0.push_back(engC->ScheduledSlotAt(0, pos));
@@ -145,12 +145,12 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
         TEST_CHECK(engA->Start(fAuto1, 0ULL));
         const uint64_t autoSeed1 = engA->ShuffleSeed();
         std::vector<int32_t> autoOrder1;
-        for (int32_t pos = 0; pos < 13; ++pos) autoOrder1.push_back(engA->ScheduledSlotAt(0, pos));
+        for (int32_t pos = 0; pos < numDescs; ++pos) autoOrder1.push_back(engA->ScheduledSlotAt(0, pos));
 
         TEST_CHECK(engA->Start(fAuto2, 0ULL));
         const uint64_t autoSeed2 = engA->ShuffleSeed();
         std::vector<int32_t> autoOrder2;
-        for (int32_t pos = 0; pos < 13; ++pos) autoOrder2.push_back(engA->ScheduledSlotAt(0, pos));
+        for (int32_t pos = 0; pos < numDescs; ++pos) autoOrder2.push_back(engA->ScheduledSlotAt(0, pos));
 
         TEST_CHECK(autoSeed1 != 0ULL && autoSeed2 != 0ULL && autoSeed1 != autoSeed2);
         TEST_CHECK(autoOrder1 != autoOrder2);
@@ -241,8 +241,8 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
             inWindowIdx = 0;
 
             TEST_CHECK(engine->CompletedPasses() == passCompletions);
-            TEST_CHECK(engine->CompletedMeasuredSlots() == 11);
-            TEST_CHECK(totalFrames == passCompletions * 220);
+            TEST_CHECK(engine->CompletedMeasuredSlots() == 9);
+            TEST_CHECK(totalFrames == passCompletions * 180);
             if (passCompletions == 8) {
                 framesAt8Passes = totalFrames;
             }
@@ -268,16 +268,16 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
         }
     }
 
-    // Exact frame counts: 11 slots * 20 frames = 220 frames/pass -> 1,760 frames @ 8 passes, 3,520 frames @ 16 passes!
-    TEST_CHECK(framesAt8Passes == 1760);
-    TEST_CHECK(totalFrames == 3520);
+    // Exact frame counts: 9 slots * 20 frames = 180 frames/pass -> 1,440 frames @ 8 passes, 2,880 frames @ 16 passes!
+    TEST_CHECK(framesAt8Passes == 1440);
+    TEST_CHECK(totalFrames == 2880);
     TEST_CHECK(passCompletions == 16);
     TEST_CHECK(engine->CompletedPasses() == 16);
     TEST_CHECK(std::memcmp(activeFlags, baseline, kAblationIdCount) == 0);
 
     std::vector<int32_t> expectedReverse(expectedActiveSlots.rbegin(), expectedActiveSlots.rend());
     for (int32_t p = 0; p < kNumPasses; ++p) {
-        TEST_CHECK(static_cast<int32_t>(visitedPerPass[p].size()) == 11);
+        TEST_CHECK(static_cast<int32_t>(visitedPerPass[p].size()) == 9);
         std::vector<int32_t> sortedPass = visitedPerPass[p];
         std::sort(sortedPass.begin(), sortedPass.end());
         TEST_CHECK(sortedPass == expectedActiveSlots);
@@ -305,7 +305,7 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
             ++nonAlternatingArmSlots;
         }
     }
-    TEST_CHECK(nonAlternatingArmSlots >= 9);
+    TEST_CHECK(nonAlternatingArmSlots >= 7);
 
     const SlotStats& stAll    = engine->GetSlotStats(0);
     const SlotStats& stFlat   = engine->GetSlotStats(flatSlot);
@@ -347,7 +347,7 @@ void TestFull16PassShuffledScheduleAndExactFrameBudget() {
     TEST_CHECK(rep.find("AgentSimOptimize") < rep.find("RenderPasses"));
     TEST_CHECK(rep.find("RenderPasses") < rep.find("DbvtOptimize"));
 
-    std::printf("[PASS] 2. Full 16-pass Fisher-Yates randomized schedule (11 unique items/pass, pass0!=pass1, seed1!=seed2, exact 8 AB + 8 BA/item), 3+7 & 2+2 trimming, Δms ranking verified!\n");
+    std::printf("[PASS] 2. Full 16-pass Fisher-Yates randomized schedule (9 unique items/pass, pass0!=pass1, seed1!=seed2, exact 8 AB + 8 BA/item), 3+7 & 2+2 trimming, Δms ranking verified!\n");
 }
 
 void TestEarlyStopAfterPass5MidPass6AndEscapePause() {
@@ -361,7 +361,7 @@ void TestEarlyStopAfterPass5MidPass6AndEscapePause() {
     auto engine = std::make_unique<AblationStateMachine>();
     SweepParams params{}; // 0 settle, 3 warmup, 7 measured, 16 passes
     engine->Configure(params, baseline, slots, numDescs);
-    TEST_CHECK(engine->TotalActiveSlots() == 11);
+    TEST_CHECK(engine->TotalActiveSlots() == 9);
 
     uint8_t flags[kAblationIdCount]{};
     TEST_CHECK(engine->Start(flags));
@@ -398,7 +398,7 @@ void TestEarlyStopAfterPass5MidPass6AndEscapePause() {
     TEST_CHECK(injectedPause);
     TEST_CHECK(engine->IsRunning());
     TEST_CHECK(engine->CompletedPasses() == 5);
-    TEST_CHECK(engine->CompletedMeasuredSlots() == 11);
+    TEST_CHECK(engine->CompletedMeasuredSlots() == 9);
 
     for (int32_t i = 0; i < numDescs; ++i) {
         const SlotStats& st = engine->GetSlotStats(i);
@@ -432,7 +432,7 @@ void TestEarlyStopAfterPass5MidPass6AndEscapePause() {
         else if (st.roundsCompleted == 5) ++countWith5;
     }
     TEST_CHECK(countWith6 == 5);
-    TEST_CHECK(countWith5 == 6);
+    TEST_CHECK(countWith5 == 4);
 
     std::vector<char> repBuf(65536, '\0');
     const size_t repLen = FormatAblationReport(*engine, "STOPPED EARLY BY USER (F10)", 45.5, repBuf.data(), repBuf.size());
@@ -440,7 +440,7 @@ void TestEarlyStopAfterPass5MidPass6AndEscapePause() {
     TEST_CHECK(rep.find(" 6/6 ") != std::string::npos);
     TEST_CHECK(rep.find(" 5/5 ") != std::string::npos);
 
-    std::printf("[PASS] 3. Early F10 stop after Pass 5 & mid-Pass 6 (5 items @ 6/6, 6 items @ 5/5) + Escape-menu pause recovery verified!\n");
+    std::printf("[PASS] 3. Early F10 stop after Pass 5 & mid-Pass 6 (5 items @ 6/6, 4 items @ 5/5) + Escape-menu pause recovery verified!\n");
 }
 
 void TestThreadSafetyUnderTSan() {
@@ -545,7 +545,7 @@ void TestThreadSafetyUnderTSan() {
 
     TEST_CHECK(checksum.load(std::memory_order_relaxed) > 0);
     TEST_CHECK(std::memcmp(g_ablationActive, baseline, kAblationIdCount) == 0);
-    std::printf("[PASS] 4. Multi-threaded TSan frame-boundary synchronization stress test (11-slot sweep) passed with 0 data races!\n");
+    std::printf("[PASS] 4. Multi-threaded TSan frame-boundary synchronization stress test (9-slot sweep) passed with 0 data races!\n");
 }
 
 } // namespace

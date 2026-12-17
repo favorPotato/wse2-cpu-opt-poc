@@ -4,7 +4,6 @@
 #include "common.hpp"
 #include "hook.hpp"
 #include "opt_agent_rel.hpp"
-#include "opt_parallel_ai.hpp"
 #endif
 
 #include <algorithm>
@@ -16,18 +15,16 @@
 
 namespace wse2opt {
 
-// Static default: all 10 retained optimization modules ON (1); unused ABI padding slots [9..23] = 0.
+// Static default: all 8 retained optimization modules ON (1); unused ABI padding slots [7..23] = 0.
 extern "C" alignas(64) uint8_t g_ablationActive[kAblationIdCount] = {
     1, // 0:  FlatBytecodeVM
     1, // 1:  TriggerCache
-    1, // 2:  ParallelAiPrepass
-    1, // 3:  ParallelRangedTarget
-    1, // 4:  DbvtOptimize
-    1, // 5:  ParallelSceneFrameMove
-    1, // 6:  DxThreadOptimize
-    1, // 7:  RenderPasses
-    1, // 8:  FastCapsuleCollision
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // 9..23: reserved ABI padding
+    1, // 2:  DbvtOptimize
+    1, // 3:  ParallelSceneFrameMove
+    1, // 4:  DxThreadOptimize
+    1, // 5:  RenderPasses
+    1, // 6:  FastCapsuleCollision
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // 7..23: reserved ABI padding
     1  // 24: AgentSimOptimize (fixed ABI offset for opt_agent_sim.cpp asm)
 };
 
@@ -38,8 +35,6 @@ const char* GetAblationIdName(AblationId id) noexcept {
     switch (id) {
         case AblationId::FlatBytecodeVM:         return "FlatBytecodeVM";
         case AblationId::TriggerCache:           return "TriggerCache";
-        case AblationId::ParallelAiPrepass:      return "ParallelAiPrepass";
-        case AblationId::ParallelRangedTarget:   return "ParallelRangedTarget";
         case AblationId::DbvtOptimize:           return "DbvtOptimize";
         case AblationId::ParallelSceneFrameMove: return "ParallelSceneFrameMove";
         case AblationId::DxThreadOptimize:       return "DxThreadOptimize";
@@ -1004,7 +999,6 @@ void DisplayInGameHudMessage(uint32_t colorArgb, const char* fmt, ...) noexcept 
 
 void InvalidateAllModuleCachesLocked() noexcept {
     BumpRelationOrSceneEpoch();
-    OnMissionStartParallelAi();
     InvalidateAgentSimAblationCaches();
 }
 
@@ -1461,8 +1455,6 @@ void InitAblationFromConfig() noexcept {
 
     setBase(AblationId::FlatBytecodeVM,         g_config.flatBytecodeVM);
     setBase(AblationId::TriggerCache,           g_config.triggerCache);
-    setBase(AblationId::ParallelAiPrepass,      g_config.parallelAiPrepass);
-    setBase(AblationId::ParallelRangedTarget,   g_config.parallelAiPrepass && g_config.parallelRangedTarget);
     setBase(AblationId::DbvtOptimize,           g_config.dbvtOptimize);
     setBase(AblationId::ParallelSceneFrameMove, g_config.parallelSceneFrameMove);
     setBase(AblationId::DxThreadOptimize,       g_config.dxThreadOptimize);

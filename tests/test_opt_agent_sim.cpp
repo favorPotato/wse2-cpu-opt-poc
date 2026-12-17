@@ -148,15 +148,6 @@ int32_t __fastcall MockGetAgentRelation(MbMission* mission, int32_t a1, int32_t 
     return mission->getTeamRelationRaw(t1, t2);
 }
 
-int32_t g_mockDivLeaderNo = 0;
-const int32_t* __fastcall MockGetDivision(const MbAgent*) {
-    return &g_mockDivLeaderNo;
-}
-
-int32_t __fastcall MockGetGroupNo(const MbAgent* ag) {
-    return ag->field<int32_t>(0x9fc);
-}
-
 // Reference 1: mbMission::updateAgentStatuses (0x1401347b0)
 void __fastcall RefUpdateAgentStatuses(MbMission* mission) {
     ++g_origStatusesCalls;

@@ -1,7 +1,6 @@
 #include "opt_script_vm.hpp"
 #include "opt_ablation.hpp"
 #include "opt_agent_rel.hpp"
-#include "opt_parallel_ai.hpp"
 #include "common.hpp"
 #include "hook.hpp"
 
@@ -952,8 +951,7 @@ enum InstKind : uint8_t {
     kInstParam1     = 13,
     kInstParam2     = 14,
     kInstParamN     = 15,
-    kInstNoop       = 16,
-    kInstCrouchSet  = 17
+    kInstNoop       = 16
 };
 
 constexpr uint8_t kFlagNeg        = 1U << 0;
@@ -1143,8 +1141,6 @@ CompiledBlock* CompileStatementBlock(const MbStatementBlock* block) {
         } else if (op >= 30U) {
             if (op == 1796U || op == 1813U) {
                 d.kind = kInstTeamSetRel;
-            } else if (op == 1749U) {
-                d.kind = kInstCrouchSet;
             } else if (IsHotFastOpcode(op) && s.m_numOperands >= 0 &&
                        (s.m_numOperands <= 3 ||
                         (s.m_numOperands == 4 && (op == 1730U || op == 5006U || op == 5008U)))) {
@@ -2366,20 +2362,6 @@ bool __fastcall HookExecuteStatementBlock(MbStatementBlock* block,
                         cs->curStmtNo = pc;
                         lastStmtResult = CallOrigStatementExecute(&stmts[pc], localVars, contextFlags, false);
                         BumpAgentStateEpoch();
-                        BumpParallelAiLocalEpoch();
-                        if (lastStmtResult) {
-                            ++pc;
-                        } else {
-                            pc     = inst.endStmt;
-                            condOk = false;
-                        }
-                        break;
-                    }
-
-                    case kInstCrouchSet: {
-                        cs->curStmtNo = pc;
-                        lastStmtResult = CallOrigStatementExecute(&stmts[pc], localVars, contextFlags, false);
-                        NotifyParallelAiCrouchChanged();
                         if (lastStmtResult) {
                             ++pc;
                         } else {

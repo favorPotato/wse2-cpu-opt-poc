@@ -1,5 +1,4 @@
 #include "opt_agent_rel.hpp"
-#include "opt_parallel_ai.hpp"
 #include "common.hpp"
 #include "hook.hpp"
 
@@ -172,7 +171,6 @@ inline void PopulateEntry(MbMission* mission, int32_t cap, int32_t idx) {
 }
 
 void __fastcall HookMissionStart(MbMission* m) {
-    OnMissionStartParallelAi();
     g_origMissionStart(m);
     MarkRelOrSceneMutated();
 }
@@ -188,17 +186,12 @@ int32_t __fastcall HookCreateAgent(MbMission* m, const void* tr, int32_t p2, int
                                    uint64_t s14, uint64_t s15, uint64_t s16, uint64_t s17, uint64_t s18) {
     const int32_t no = g_origCreateAgent(m, tr, p2, p3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18);
     MarkAgentLifecycleMutated();
-    NotifyParallelAiAgentSpawnedOrTeleported(nullptr);
     return no;
 }
 
 void __fastcall HookRemoveAgent(MbMission* m, int32_t agentNo, bool flag) {
-    if (m && agentNo >= 0 && agentNo < m->agentCapacity()) {
-        NotifyParallelAiAgentDiedOrExited(m->getAgentUnchecked(agentNo));
-    }
     g_origRemoveAgent(m, agentNo, flag);
     MarkAgentLifecycleMutated();
-    NotifyParallelAiAgentSpawnedOrTeleported(nullptr);
 }
 
 void __fastcall HookRemoveMissionObj(MbMission* m, int32_t objNo, bool flag) {
@@ -209,7 +202,6 @@ void __fastcall HookRemoveMissionObj(MbMission* m, int32_t objNo, bool flag) {
 void __fastcall HookSpawnNetAgent(MbMission* m, int32_t a, void* buf, bool b) {
     g_origSpawnNetAgent(m, a, buf, b);
     MarkAgentLifecycleMutated();
-    NotifyParallelAiAgentSpawnedOrTeleported(nullptr);
 }
 
 void __fastcall HookUpdatePlayerAgentData(MbMission* m, int32_t agentNo) {
@@ -221,7 +213,6 @@ void __fastcall HookUpdatePlayerAgentData(MbMission* m, int32_t agentNo) {
         MbAgent* ag = m->getAgentUnchecked(agentNo);
         if (ag->field<int32_t>(0x114) != oldRider) {
             MarkAgentLifecycleMutated();
-            NotifyParallelAiAgentMountChanged(ag);
         }
     }
 }
@@ -239,7 +230,6 @@ void __fastcall HookReceiveEvent(void* client, int32_t a, void* buf, uint32_t b,
 void __fastcall HookAgentInit(MbAgent* ag) {
     g_origAgentInit(ag);
     MarkAgentLifecycleMutated();
-    NotifyParallelAiAgentSpawnedOrTeleported(ag);
 }
 
 void __fastcall HookAgentSetTeam(MbAgent* ag, int32_t teamNo) {
@@ -261,7 +251,6 @@ void __fastcall HookAgentDie(MbAgent* ag, int32_t p1, int32_t p2, int32_t p3, in
                              int32_t p5, int32_t p6, const void* p7, int32_t p8) {
     g_origAgentDie(ag, p1, p2, p3, p4, p5, p6, p7, p8);
     MarkAgentLifecycleMutated();
-    NotifyParallelAiAgentDiedOrExited(ag);
 }
 
 void __fastcall HookAgentUpdateMoving(MbAgent* ag, float dt, bool flag) {
@@ -270,7 +259,6 @@ void __fastcall HookAgentUpdateMoving(MbAgent* ag, float dt, bool flag) {
     g_origAgentUpdateMoving(ag, dt, flag);
     if (ag->field<int32_t>(0x110) != prevHorse || ag->field<int32_t>(0x114) != prevRider) {
         MarkAgentLifecycleMutated();
-        NotifyParallelAiAgentMountChanged(ag);
     }
 }
 
@@ -282,12 +270,6 @@ void __fastcall HookAgentUpdateExit(MbAgent* ag) {
     const int32_t curRider  = ag->field<int32_t>(0x114);
     if (curStatus != prevStatus || curRider != prevRider) {
         MarkAgentLifecycleMutated();
-        if (curStatus != prevStatus && curStatus != 1) {
-            NotifyParallelAiAgentDiedOrExited(ag);
-        }
-        if (curRider != prevRider) {
-            NotifyParallelAiAgentMountChanged(ag);
-        }
     }
 }
 
@@ -297,16 +279,12 @@ void __fastcall HookAgentPostFrameMove(MbAgent* ag) {
     const int32_t curStatus = ag->field<int32_t>(0x30);
     if (curStatus != prevStatus) {
         MarkAgentLifecycleMutated();
-        if (curStatus != 1) {
-            NotifyParallelAiAgentDiedOrExited(ag);
-        }
     }
 }
 
 void __fastcall HookAgentSetHorse(MbAgent* ag, int32_t horseNo, int32_t p2, int32_t p3, int32_t p4) {
     g_origAgentSetHorse(ag, horseNo, p2, p3, p4);
     MarkAgentLifecycleMutated();
-    NotifyParallelAiAgentMountChanged(ag);
 }
 
 void __fastcall HookAgentUpdateBanner(MbAgent* ag) {
@@ -317,7 +295,6 @@ void __fastcall HookAgentUpdateBanner(MbAgent* ag) {
 void __fastcall HookAgentResetPos(MbAgent* ag, bool flag) {
     g_origAgentResetPos(ag, flag);
     MarkAgentLifecycleMutated();
-    NotifyParallelAiAgentSpawnedOrTeleported(ag);
 }
 
 void __fastcall HookMissionObjSetTransform(void* obj, const void* tr) {
@@ -364,7 +341,6 @@ bool __fastcall HookExecuteWSE(MbStatement* stmt, int64_t* locals, int64_t* opVa
     MarkCacheDirtyOnly();
     if (op == kWseOpAgentSetHorse) {
         MarkAgentLifecycleMutated();
-        NotifyParallelAiAgentMountChanged(nullptr);
     } else if (op == kWseOpRemoveSceneProp) {
         MarkRelOrSceneMutated();
     }

@@ -4,7 +4,6 @@
 #include "worker_pool.hpp"
 #include "opt_agent_rel.hpp"
 #include "opt_script_vm.hpp"
-#include "opt_parallel_ai.hpp"
 #include "opt_trigger_cache.hpp"
 #include "opt_dbvt.hpp"
 #include "opt_scene_framemove.hpp"
@@ -80,8 +79,7 @@ int WINAPI HookWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmd
             topo.recommendedWorkerThreads,
             g_config.workerThreads);
 
-    if (g_config.parallelAiPrepass ||
-        g_config.parallelSceneFrameMove ||
+    if (g_config.parallelSceneFrameMove ||
         g_config.dxThreadOptimize) {
         InitWorkerPool(topo, g_config.workerThreads);
     }
@@ -109,9 +107,8 @@ int WINAPI HookWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmd
     };
 
     // 1. Phase 1 foundation, coherence & script VM hooks
-    //    (Internal AgentStateTracker & FlatBytecodeVM install BEFORE ParallelAiPrepass & AgentSimOptimize)
-    const bool needAgentRelTracker =
-        g_config.parallelAiPrepass || g_config.parallelRangedTarget || g_config.agentSimOptimize;
+    //    (Internal AgentStateTracker & FlatBytecodeVM install BEFORE AgentSimOptimize)
+    const bool needAgentRelTracker = g_config.agentSimOptimize;
     installOpt("AgentStateTracker",             needAgentRelTracker,                               &InstallAgentRelationCacheHooks);
     installTrackedOpt("FlatBytecodeVM",         AblationId::FlatBytecodeVM,         g_config.flatBytecodeVM,         &InstallScriptVMHook);
     installTrackedOpt("TriggerCache",           AblationId::TriggerCache,           g_config.triggerCache,           &InstallTriggerCacheHooks);
@@ -123,11 +120,8 @@ int WINAPI HookWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmd
     installTrackedOpt("DbvtOptimize",           AblationId::DbvtOptimize,           g_config.dbvtOptimize,           &InstallDbvtOptimizeHook);
     installTrackedOpt("FastCapsuleCollision",   AblationId::FastCapsuleCollision,   g_config.fastCapsuleCollision,   &InstallFastCapsuleCollisionHooks);
 
-    // 4. Coherent agent simulation & multi-core AI / scene / DxThread orchestrators
+    // 4. Coherent agent simulation & multi-core scene / DxThread orchestrators
     //    (AgentSimOptimize MUST install AFTER AgentStateTracker)
-    const bool okParAi =
-        installTrackedOpt("ParallelAiPrepass",      AblationId::ParallelAiPrepass,      g_config.parallelAiPrepass,      &InstallParallelAiPrepassHooks);
-    MarkAblationHookInstalled(AblationId::ParallelRangedTarget, okParAi && g_config.parallelRangedTarget);
     installTrackedOpt("AgentSimOptimize",           AblationId::AgentSimOptimize,       g_config.agentSimOptimize,       &InstallAgentSimHooks);
     installTrackedOpt("ParallelSceneFrameMove",     AblationId::ParallelSceneFrameMove, g_config.parallelSceneFrameMove, &InstallSceneFrameMoveHooks);
     installTrackedOpt("DxThreadOptimize",           AblationId::DxThreadOptimize,       g_config.dxThreadOptimize,       &InstallDxThreadHooks);
@@ -148,7 +142,6 @@ int WINAPI HookWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmd
     ShutdownWorkerPool();
 
     if (g_config.dbvtOptimize)           LogDbvtOptimizeStats();
-    if (g_config.parallelAiPrepass)      LogParallelAiStats();
     if (g_config.agentSimOptimize)       LogAgentSimStats();
     if (g_config.parallelSceneFrameMove) LogSceneFrameMoveStats();
     if (g_config.renderPasses)           LogRenderPassesStats();

@@ -1,0 +1,38 @@
+========================================================================================================================================
+  WSE2_OPT LIVE IN-BATTLE RANDOMIZED FISHER-YATES (BALANCED AB/BA) ABLATION BENCHMARK REPORT
+========================================================================================================================================
+Status          : COMPLETE (ALL 16/16 RANDOMIZED PASSES BENCHMARKED) (16/16 full passes | 11/11 active items measured | elapsed 94.0 s)
+Protocol        : 16 Fisher-Yates shuffled passes (balanced 8 AB + 8 BA/item) | 3 warmup + 7 measured frames/arm (20 frames/item/pass)
+Shuffle Seed    : 0x00000B77299FC975
+Frame Budget    : 220 frames/pass x 16 passes = 3520 total frames (320 total frames/item across 16 passes)
+Sign Convention : Delta = (Without Opt) - (With Opt)  ==>  +Delta = TIME SAVED (Speedup) | -Delta = REGRESSION
+Metrics         : dWall_ms = Real end-to-end QPC frame time (1000/Wall = FPS)
+                  dCPU_ms  = Active MainThread CPU QPC (FrameMove + WindowManager::render, immune to VSync & FPS cap)
+                  dMcyc    = Active MainThread hardware CPU cycles / 1e6 (QueryThreadCycleTime)
+----------------------------------------------------------------------------------------------------------------------------------------
+
+[OVERALL NET SPEEDUP: ALL_OPTIMIZATIONS_COMBINED vs 100% VANILLA WSE2]
+  Vanilla WSE2 Frame Time :  32.039 ms/frame  (  31.2 FPS) | MainThread Active CPU:  30.207 ms (107.20 Mcycles)
+  wse2_opt Baseline Time  :  24.928 ms/frame  (  40.1 FPS) | MainThread Active CPU:  23.401 ms ( 83.05 Mcycles)
+  NET WALL-CLOCK GAIN     :  +7.227 ms/frame  (+22.56%,   +8.9 FPS) | Median  +7.250 ms | 95% CI +/-2.034 ms | Win 14/16 rounds
+  NET MAINTHREAD CPU GAIN :  +6.771 ms/frame  (+22.42%, 1.29x faster) | +24.03 Mcycles/frame | Win 16/16 rounds
+----------------------------------------------------------------------------------------------------------------------------------------
+
+RANKED PER-MODULE MARGINAL IMPACT (Sorted Highest +dWall_ms -> 0.00 ms -> Negative Regression):
+Rank | Module Name                  | Trim dWall | Med dWall |  dFPS  | Wall% | Win(W) | Trim dCPU  |  dMcyc | Win(C) |  IQR  | +/-95%CI | Verdict
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+ ALL | ALL_OPTIMIZATIONS_COMBINED   |  +7.227 ms | +7.250 ms |  +8.90 | +22.6%| 14/16  |  +6.771 ms | +24.03 | 16/16  | 2.938 |  2.034   | STRONG WIN
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+   1 | ParallelSceneFrameMove       |  +3.578 ms | +3.510 ms |  +6.31 | +14.2%| 16/16  |  +3.675 ms | +13.15 | 16/16  | 1.253 |  0.615   | STRONG WIN
+   2 | AgentSimOptimize             |  +0.847 ms | +0.697 ms |  +1.97 |  +3.7%| 12/16  |  +1.078 ms |  +3.84 | 13/16  | 1.671 |  1.046   | STRONG WIN
+   3 | DxThreadOptimize             |  +0.719 ms | +0.729 ms |  +1.10 |  +3.1%|  9/16  |  +0.446 ms |  +1.34 |  8/16  | 2.448 |  1.572   | NEGLIGIBLE (~0)
+   4 | FlatBytecodeVM               |  +0.396 ms | +0.470 ms |  +0.85 |  +1.7%| 12/16  |  +0.306 ms |  +1.12 | 11/16  | 1.047 |  1.361   | STRONG WIN
+   5 | DbvtOptimize                 |  +0.298 ms | +0.085 ms |  +0.69 |  +1.3%|  9/16  |  +0.411 ms |  +1.55 | 11/16  | 1.939 |  1.054   | NEGLIGIBLE (~0)
+   6 | FastCapsuleCollision         |  +0.171 ms | +0.506 ms |  -0.07 |  +0.8%| 10/16  |  +0.325 ms |  +1.06 | 10/16  | 3.139 |  1.679   | WIN
+   7 | RenderPasses                 |  +0.006 ms | +0.073 ms |  -0.49 |  +0.0%|  8/16  |  -0.146 ms |  -0.83 |  8/16  | 1.151 |  0.735   | NEGLIGIBLE (~0)
+   8 | TriggerCache                 |  -0.029 ms | -0.060 ms |  -0.51 |  -0.1%|  7/16  |  +0.044 ms |  +0.22 |  8/16  | 2.320 |  1.761   | NEGLIGIBLE (~0)
+   9 | ParallelAiPrepass            |  -0.099 ms | -0.075 ms |  +0.88 |  -0.4%|  7/16  |  -0.159 ms |  -0.78 |  8/16  | 1.133 |  1.359   | NEGLIGIBLE (~0)
+  10 | ParallelRangedTarget         |  -0.381 ms | -0.316 ms |  -1.73 |  -1.7%|  7/16  |  -0.637 ms |  -1.88 |  6/16  | 1.995 |  1.737   | NEGLIGIBLE (~0)
+========================================================================================================================================
+
+[TestHelper] BenchDamageScale=0.0100 (1.00% HP loss for all agents: enemy/ally/player & horses; ti_on_agent_hit & stagger unchanged)

@@ -62,8 +62,6 @@ void ApplyIniKey(const char* key, size_t klen, const char* val, size_t vlen) {
     else if (eq("EnableLog"))               g_config.enableLog              = ParseIntValue(val, vlen, 1) != 0;
     else if (eq("EnableBenchmark"))         g_config.enableBenchmark        = ParseIntValue(val, vlen, 1) != 0;
     else if (eq("WorkerThreads"))           g_config.workerThreads          = ParseIntValue(val, vlen, 0);
-    else if (eq("ParallelAiPrepass"))       g_config.parallelAiPrepass      = ParseIntValue(val, vlen, 1) != 0;
-    else if (eq("ParallelRangedTarget"))    g_config.parallelRangedTarget   = ParseIntValue(val, vlen, 1) != 0;
     else if (eq("FlatBytecodeVM"))          g_config.flatBytecodeVM         = ParseIntValue(val, vlen, 1) != 0;
     else if (eq("TriggerCache"))            g_config.triggerCache           = ParseIntValue(val, vlen, 1) != 0;
     else if (eq("DbvtOptimize"))            g_config.dbvtOptimize           = ParseIntValue(val, vlen, 1) != 0;
