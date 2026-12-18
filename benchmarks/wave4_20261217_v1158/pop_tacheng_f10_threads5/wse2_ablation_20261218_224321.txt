@@ -1,0 +1,34 @@
+========================================================================================================================================
+  WSE2_OPT LIVE IN-BATTLE RANDOMIZED FISHER-YATES (BALANCED AB/BA) ABLATION BENCHMARK REPORT
+========================================================================================================================================
+Status          : COMPLETE (ALL 16/16 RANDOMIZED PASSES BENCHMARKED) (16/16 full passes | 9/9 active items measured | elapsed 140.6 s)
+Protocol        : 16 Fisher-Yates shuffled passes (balanced 8 AB + 8 BA/item) | 3 warmup + 7 measured frames/arm (20 frames/item/pass)
+Shuffle Seed    : 0x000012376D6146B8
+Frame Budget    : 180 frames/pass x 16 passes = 2880 total frames (320 total frames/item across 16 passes)
+Sign Convention : Delta = (Without Opt) - (With Opt)  ==>  +Delta = TIME SAVED (Speedup) | -Delta = REGRESSION
+Metrics         : dWall_ms = Real end-to-end QPC frame time (1000/Wall = FPS)
+                  dCPU_ms  = Active MainThread CPU QPC (FrameMove + WindowManager::render, immune to VSync & FPS cap)
+                  dMcyc    = Active MainThread hardware CPU cycles / 1e6 (QueryThreadCycleTime)
+----------------------------------------------------------------------------------------------------------------------------------------
+
+[OVERALL NET SPEEDUP: ALL_OPTIMIZATIONS_COMBINED vs 100% VANILLA WSE2]
+  Vanilla WSE2 Frame Time :  51.955 ms/frame  (  19.2 FPS) | MainThread Active CPU:  46.895 ms (166.09 Mcycles)
+  wse2_opt Baseline Time  :  37.680 ms/frame  (  26.5 FPS) | MainThread Active CPU:  34.349 ms (121.62 Mcycles)
+  NET WALL-CLOCK GAIN     : +13.697 ms/frame  (+26.36%,   +7.3 FPS) | Median +10.740 ms | 95% CI +/-5.152 ms | Win 14/16 rounds
+  NET MAINTHREAD CPU GAIN : +11.966 ms/frame  (+25.52%, 1.37x faster) | +41.84 Mcycles/frame | Win 14/16 rounds
+----------------------------------------------------------------------------------------------------------------------------------------
+
+RANKED PER-MODULE MARGINAL IMPACT (Sorted Highest +dWall_ms -> 0.00 ms -> Negative Regression):
+Rank | Module Name                  | Trim dWall | Med dWall |  dFPS  | Wall% | Win(W) | Trim dCPU  |  dMcyc | Win(C) |  IQR  | +/-95%CI | Verdict
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+ ALL | ALL_OPTIMIZATIONS_COMBINED   | +13.697 ms | +10.740 ms |  +7.29 | +26.4%| 14/16  | +11.966 ms | +41.84 | 14/16  | 12.859 |  5.152   | STRONG WIN
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+   1 | DxThreadOptimize             |  +2.358 ms | +2.513 ms |  +1.82 |  +5.9%| 14/16  |  +0.723 ms |  +2.95 | 11/16  | 1.736 |  1.606   | STRONG WIN
+   2 | ParallelSceneFrameMove       |  +2.087 ms | +1.254 ms |  +1.53 |  +5.3%| 10/16  |  +2.059 ms |  +7.15 | 10/16  | 6.835 |  2.560   | WIN
+   3 | FlatBytecodeVM               |  +1.994 ms | +2.469 ms |  +1.03 |  +4.8%| 12/16  |  +2.051 ms |  +7.50 | 12/16  | 5.830 |  3.406   | STRONG WIN
+   4 | FastCapsuleCollision         |  +1.878 ms | +1.406 ms |  +1.69 |  +4.7%|  9/16  |  +1.704 ms |  +5.58 |  9/16  | 5.477 |  2.769   | NEGLIGIBLE (~0)
+   5 | AgentSimOptimize             |  +1.801 ms | +3.320 ms |  +1.23 |  +4.4%| 11/16  |  +1.820 ms |  +6.04 | 11/16  | 6.034 |  3.736   | WIN
+   6 | DbvtOptimize                 |  -0.093 ms | +0.265 ms |  -0.34 |  -0.2%|  9/16  |  -0.127 ms |  -1.25 |  9/16  | 2.959 |  2.221   | NEGLIGIBLE (~0)
+   7 | TriggerCache                 |  -1.245 ms | -0.066 ms |  -0.88 |  -3.3%|  7/16  |  -1.232 ms |  -5.36 |  8/16  | 4.168 |  2.938   | NEGLIGIBLE (~0)
+   8 | RenderPasses                 |  -2.644 ms | -1.063 ms |  -1.75 |  -6.9%|  5/16  |  -2.520 ms |  -9.01 |  5/16  | 6.915 |  3.785   | REGRESSION
+========================================================================================================================================

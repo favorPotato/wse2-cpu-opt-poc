@@ -1,0 +1,34 @@
+========================================================================================================================================
+  WSE2_OPT LIVE IN-BATTLE RANDOMIZED FISHER-YATES (BALANCED AB/BA) ABLATION BENCHMARK REPORT
+========================================================================================================================================
+Status          : COMPLETE (ALL 16/16 RANDOMIZED PASSES BENCHMARKED) (16/16 full passes | 9/9 active items measured | elapsed 158.6 s)
+Protocol        : 16 Fisher-Yates shuffled passes (balanced 8 AB + 8 BA/item) | 3 warmup + 7 measured frames/arm (20 frames/item/pass)
+Shuffle Seed    : 0x000012348B35378B
+Frame Budget    : 180 frames/pass x 16 passes = 2880 total frames (320 total frames/item across 16 passes)
+Sign Convention : Delta = (Without Opt) - (With Opt)  ==>  +Delta = TIME SAVED (Speedup) | -Delta = REGRESSION
+Metrics         : dWall_ms = Real end-to-end QPC frame time (1000/Wall = FPS)
+                  dCPU_ms  = Active MainThread CPU QPC (FrameMove + WindowManager::render, immune to VSync & FPS cap)
+                  dMcyc    = Active MainThread hardware CPU cycles / 1e6 (QueryThreadCycleTime)
+----------------------------------------------------------------------------------------------------------------------------------------
+
+[OVERALL NET SPEEDUP: ALL_OPTIMIZATIONS_COMBINED vs 100% VANILLA WSE2]
+  Vanilla WSE2 Frame Time :  53.692 ms/frame  (  18.6 FPS) | MainThread Active CPU:  48.211 ms (171.38 Mcycles)
+  wse2_opt Baseline Time  :  40.959 ms/frame  (  24.4 FPS) | MainThread Active CPU:  37.284 ms (132.43 Mcycles)
+  NET WALL-CLOCK GAIN     : +12.370 ms/frame  (+23.04%,   +5.8 FPS) | Median  +9.380 ms | 95% CI +/-7.118 ms | Win 13/16 rounds
+  NET MAINTHREAD CPU GAIN : +10.600 ms/frame  (+21.99%, 1.29x faster) | +37.83 Mcycles/frame | Win 13/16 rounds
+----------------------------------------------------------------------------------------------------------------------------------------
+
+RANKED PER-MODULE MARGINAL IMPACT (Sorted Highest +dWall_ms -> 0.00 ms -> Negative Regression):
+Rank | Module Name                  | Trim dWall | Med dWall |  dFPS  | Wall% | Win(W) | Trim dCPU  |  dMcyc | Win(C) |  IQR  | +/-95%CI | Verdict
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+ ALL | ALL_OPTIMIZATIONS_COMBINED   | +12.370 ms | +9.380 ms |  +5.79 | +23.0%| 13/16  | +10.600 ms | +37.83 | 13/16  | 18.880 |  7.118   | STRONG WIN
+-----+------------------------------+------------+-----------+--------+-------+--------+------------+--------+--------+-------+----------+------------------
+   1 | FlatBytecodeVM               |  +5.594 ms | +3.695 ms |  +3.93 | +11.7%| 13/16  |  +5.574 ms | +20.30 | 13/16  | 6.978 |  7.369   | STRONG WIN
+   2 | DxThreadOptimize             |  +4.807 ms | +2.097 ms |  +2.79 | +10.6%| 12/16  |  +3.073 ms | +11.19 |  9/16  | 13.969 |  4.032   | STRONG WIN
+   3 | AgentSimOptimize             |  +2.622 ms | +2.573 ms |  +1.82 |  +6.5%| 15/16  |  +2.653 ms |  +9.15 | 15/16  | 2.927 |  1.013   | STRONG WIN
+   4 | ParallelSceneFrameMove       |  +1.469 ms | +1.163 ms |  +0.79 |  +3.4%| 10/16  |  +1.344 ms |  +5.53 | 10/16  | 2.922 |  6.061   | WIN
+   5 | DbvtOptimize                 |  -2.722 ms | -0.198 ms |  -2.05 |  -6.7%|  8/16  |  -2.766 ms |  -9.14 |  8/16  | 11.828 |  6.080   | NEGLIGIBLE (~0)
+   6 | FastCapsuleCollision         |  -2.818 ms | -0.438 ms |  -1.93 |  -6.9%|  7/16  |  -2.762 ms |  -9.87 |  7/16  | 12.893 |  6.142   | NEGLIGIBLE (~0)
+   7 | RenderPasses                 |  -3.066 ms | +0.405 ms |  -3.05 |  -7.8%|  9/16  |  -2.969 ms | -10.57 |  9/16  | 12.271 |  4.929   | NEGLIGIBLE (~0)
+   8 | TriggerCache                 |  -4.934 ms | -1.354 ms |  -2.90 | -12.6%|  5/16  |  -4.955 ms | -18.20 |  5/16  | 15.897 |  4.826   | REGRESSION
+========================================================================================================================================

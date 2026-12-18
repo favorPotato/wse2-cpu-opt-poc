@@ -105,3 +105,28 @@ Files: `native_nodll_vs_dll/{rgl_log_vanilla_nodll.txt,rgl_log_with_dll.txt,wse2
 2. **`RenderPasses` (`rglBone::render`):** Both logs recorded `emptyBonesSkipped=0` (against `19.4M` Native / `16.9M` PoP non-empty bones), confirming v1.1.5.8 already skips empty bones before `rglBone::render`. The remaining value in `RenderPasses` comes from removing 2 redundant `rglCamera::computePlanes` calls + double rider map lookups in `renderPreciseShadow` (`102,446` and `13,222` `computePlanesSaved`) plus SSE2 `transformToParent` / `D3DXMatrixMultiply`.
 3. **`DbvtOptimize`:** After removing erroneous `m_deferedcollide (+0xdd)` writes (`btAxisSweep3Internal` already initializes `+0xdd = 1`), `DbvtOptimize` logged `containedSkip=94.6%` (Native, 11.96M calls) and `88.4%` (PoP, 3.77M calls) with `fallback=0`.
 4. **`ParallelAiPrepass` removal:** Measured `-2.74 ms` (0/3 positive) in PoP v1.1.5.8 with only `0.9%` `canSee` cache hits (`332/35,612`). Consequently, `src/opt_parallel_ai.{hpp,cpp}` (including the tightly coupled `ParallelRangedTarget` that depended on `HookAgentFrameMove`'s mission-frame worker pass) was removed from the codebase after Wave 4.
+
+---
+
+## 6. PoP TaCheng — Follow-Up with `iNumTaskThreads=5` (2026-12-18, `pop_tacheng_f10_threads5/`)
+
+Per K700's observation that `rgl_config.ini` had `iNumTaskThreads=12` (oversubscribing the 6C/12T Ryzen 5 3600 alongside physics & DXVK threads) whereas WSE2's default for a 6-core CPU is `5`, we repeated 3 complete 16-pass F10 runs on the same PoP TaCheng battle (`enttested ~2275–2310`, fixed elevated spectator camera, 1-damage weapons, original armor, WSE2 v1.1.5.8) using the post-`eb2280c` 8-module build (`ParallelAiPrepass` removed) with `iNumTaskThreads=5`:
+
+- **Vanilla WSE2 avg:** **`50.83 ms/frame`** (`19.7 FPS`, range `46.85–53.69 ms`, CPU `45.77 ms`) — **~8.7 ms faster** than `iNumTaskThreads=12` (`59.55 ms / 16.8 FPS`) on stock alone.
+- **Optimized Baseline avg:** **`38.35 ms/frame`** (`26.1 FPS`, range `36.42–40.96 ms`, CPU `34.96 ms`).
+- **`ALL_OPTIMIZATIONS_COMBINED`:** **`+12.06 ms/frame`** (avg median `+9.98 ms`, CPU `+10.40 ms`, **3/3 runs with 95% CI > 0**, `42/48` rounds won).
+
+| Module | 3-Run Avg `dWall` | Avg Med `dWall` | 3-Run Avg `dCPU` | Pos Runs (CI > 0) | Rounds Won |
+|---|---:|---:|---:|---:|---:|
+| `FlatBytecodeVM` | **`+4.01 ms`** | `+3.52 ms` | `+4.02 ms` | 3/3 (1/3) | 40/48 |
+| `DxThreadOptimize` | **`+3.03 ms`** | `+2.18 ms` | `+1.43 ms` | **3/3 (3/3)** | 38/48 |
+| `AgentSimOptimize` | **`+2.13 ms`** | `+2.54 ms` | `+2.13 ms` | **3/3 (2/3)** | 38/48 |
+| `ParallelSceneFrameMove` | `+1.51 ms` | `+1.17 ms` | `+1.47 ms` | 3/3 (0/3) | 30/48 |
+| `FastCapsuleCollision` | `-0.13 ms` | `+0.40 ms` | `-0.18 ms` | 2/3 (0/3) | 25/48 |
+| `DbvtOptimize` | `-0.52 ms` | `+0.27 ms` | `-0.55 ms` | 1/3 (0/3) | 26/48 |
+| `RenderPasses` | `-1.10 ms` | `+0.39 ms` | `-1.03 ms` | 1/3 (1/3) | 26/48 |
+| `TriggerCache` | `-1.79 ms` | `-0.19 ms` | `-1.78 ms` | 1/3 (0/3) | 22/48 |
+
+This directly confirmed K700's diagnosis: ~3.2 ms of `ParallelSceneFrameMove`'s earlier `+4.73 ms` margin came from `iNumTaskThreads=12` contending with physics/DXVK on stock WSE2. At the default `iNumTaskThreads=5`, `ParallelSceneFrameMove` drops to `+1.51 ms` (median `+1.17 ms`, 3/3 positive, 10/16 wins per run, 0/3 outside 95% CI), while `FlatBytecodeVM`, `DxThreadOptimize`, and `AgentSimOptimize` remain solid.
+
+Files: `pop_tacheng_f10_threads5/wse2_ablation_20261218_{224038,224321,224546}.txt`
