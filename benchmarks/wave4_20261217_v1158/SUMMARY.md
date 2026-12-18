@@ -129,4 +129,4 @@ Per K700's observation that `rgl_config.ini` had `iNumTaskThreads=12` (oversubsc
 
 This directly confirmed K700's diagnosis: ~3.2 ms of `ParallelSceneFrameMove`'s earlier `+4.73 ms` margin came from `iNumTaskThreads=12` contending with physics/DXVK on stock WSE2. At the default `iNumTaskThreads=5`, `ParallelSceneFrameMove` drops to `+1.51 ms` (median `+1.17 ms`, 3/3 positive, 10/16 wins per run, 0/3 outside 95% CI), while `FlatBytecodeVM`, `DxThreadOptimize`, and `AgentSimOptimize` remain solid.
 
-Files: `pop_tacheng_f10_threads5/wse2_ablation_20261218_{224038,224321,224546}.txt`
+Files: `pop_tacheng_f10_threads5/{wse2_ablation_20261218_{224038,224321,224546},rgl_log_pop_f10_threads5}.txt`
